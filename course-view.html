@@ -1,266 +1,1164 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Course Portal | Program10X</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght=500;700&family=Inter:wght=400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        /* CORE INITIALIZATION */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background-color: #020204;
-            color: #ffffff;
-            font-family: 'Inter', sans-serif;
-            display: flex;
-            height: 100vh;
-            overflow: hidden;
-        }
+<!-- =====================================================================
+     PROGRAM10X — COURSE PORTAL (course-view.html?course=cprog)
+     MODULE 1: INTRODUCTION TO COMPUTER FUNDAMENTALS
+     Single-File Interactive Component (Embedded CSS + JS, Dark + Neon Green)
+     ===================================================================== -->
+<div id="p10x-mod1-app" class="p10x-m1-shell">
+  <style>
+    #p10x-mod1-app {
+      --p10x-bg: #020617;
+      --p10x-surface: #0b1220;
+      --p10x-surface-2: #0f172a;
+      --p10x-border: #1e293b;
+      --p10x-neon: #22c55e;
+      --p10x-neon-dim: rgba(34, 197, 94, 0.14);
+      --p10x-neon-glow: 0 0 18px rgba(34, 197, 94, 0.22);
+      --p10x-text: #f1f5f9;
+      --p10x-muted: #94a3b8;
+      --p10x-danger: #ef4444;
+      --p10x-danger-dim: rgba(239, 68, 68, 0.15);
+      --p10x-info: #38bdf8;
+      --p10x-info-dim: rgba(56, 189, 248, 0.14);
+      --p10x-radius: 12px;
+      --p10x-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --p10x-font-mono: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
 
-        .wrapper {
-            display: flex;
-            width: 100%;
-            height: 100%;
-        }
+      background: var(--p10x-bg);
+      color: var(--p10x-text);
+      font-family: var(--p10x-font-sans);
+      line-height: 1.68;
+      padding: 20px;
+      border: 1px solid var(--p10x-border);
+      border-radius: 16px;
+      box-sizing: border-box;
+    }
 
-        /* ─── LEFT SIDEBAR (AMIGO STYLE) ─── */
-        .sidebar {
-            width: 320px;
-            background: #0b0f19;
-            border-right: 1px solid rgba(0, 255, 102, 0.2);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
+    #p10x-mod1-app *,
+    #p10x-mod1-app *::before,
+    #p10x-mod1-app *::after {
+      box-sizing: border-box;
+    }
 
-        .sidebar-header {
-            padding: 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .sidebar-header h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.2rem;
-            color: #00ff66;
-            text-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
-            text-transform: uppercase;
-        }
-        .course-display-title {
-            font-size: 13px;
-            color: #94a3b8;
-            margin-top: 5px;
-            font-weight: 600;
-        }
+    /* Top Gamification Bar */
+    .p10x-gamify-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--p10x-border);
+      border-radius: var(--p10x-radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
 
-        /* MODULE LIST (SCROLLABLE) */
-        .module-list {
-            flex: 1;
-            overflow-y: auto;
-            padding: 15px 10px;
-        }
+    .p10x-gamify-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
 
-        /* Amigo Accordion Structure */
-        .module-section {
-            margin-bottom: 15px;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            overflow: hidden;
-        }
+    .p10x-pill {
+      background: var(--p10x-surface-2);
+      border: 1px solid var(--p10x-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--p10x-text);
+    }
 
-        .module-header {
-            padding: 12px 15px;
-            background: rgba(26, 115, 232, 0.1);
-            color: #ffffff;
-            font-size: 13px;
-            font-weight: 700;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            transition: 0.2s;
-        }
-        .module-header:hover {
-            background: rgba(0, 255, 102, 0.1);
-            color: #00ff66;
-        }
+    .p10x-pill.xp {
+      border-color: var(--p10x-neon);
+      color: var(--p10x-neon);
+      background: var(--p10x-neon-dim);
+    }
 
-        .module-items {
-            padding: 5px 0;
-        }
+    .p10x-pill.level {
+      border-color: var(--p10x-info);
+      color: var(--p10x-info);
+      background: var(--p10x-info-dim);
+    }
 
-        /* Inner Sub-items (Links) */
-        .menu-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 20px;
-            color: #94a3b8;
-            text-decoration: none;
-            font-size: 12px;
-            transition: 0.2s;
-            border-left: 3px solid transparent;
-        }
-        .menu-item i {
-            font-size: 10px;
-            color: rgba(255, 255, 255, 0.3);
-        }
-        .menu-item:hover {
-            color: #38bdf8;
-            background: rgba(255, 255, 255, 0.02);
-        }
-        .menu-item.active {
-            background: rgba(0, 255, 102, 0.08);
-            color: #00ff66;
-            border-left-color: #00ff66;
-            font-weight: 600;
-        }
-        .menu-item.active i {
-            color: #00ff66;
-        }
+    .p10x-progress-wrap {
+      flex: 1;
+      min-width: 210px;
+      max-width: 360px;
+    }
 
-        .back-dashboard {
-            padding: 15px;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            background: #040710;
-        }
-        .back-btn {
-            display: block;
-            color: #ef4444;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 10px;
-            border: 1px dashed #ef4444;
-            border-radius: 6px;
-            transition: 0.2s;
-        }
-        .back-btn:hover {
-            background: #ef4444;
-            color: #fff;
-        }
+    .p10x-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--p10x-muted);
+      margin-bottom: 6px;
+    }
 
-        /* ─── RIGHT MAIN CONTENT AREA ─── */
-        .main-content {
-            flex: 1;
-            padding: 40px;
-            overflow-y: auto;
-            background: #020204;
-            display: flex;
-            flex-direction: column;
-        }
+    .p10x-progress-track {
+      height: 8px;
+      background: var(--p10x-surface-2);
+      border: 1px solid var(--p10x-border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
 
-        .content-card {
-            background: #0b0f19;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 18px;
-            padding: 35px;
-            min-height: 85vh;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-        }
+    .p10x-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, var(--p10x-neon));
+      transition: width 0.25s ease;
+    }
 
-        .content-card h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.8rem;
-            color: #ffffff;
-            margin-bottom: 15px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 15px;
-        }
+    /* Navigation Tabs */
+    .p10x-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
 
-        .content-card p {
-            color: #cbd5e1;
-            line-height: 1.8;
-            font-size: 15px;
-        }
-    </style>
-</head>
-<body>
+    .p10x-tab-btn {
+      background: var(--p10x-surface);
+      color: var(--p10x-muted);
+      border: 1px solid var(--p10x-border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
 
-    <div class="wrapper">
-        <!-- बाएँ हाथ का कोर्स मेनू (Amigo Style) -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <h2>Course Menu</h2>
-                <div class="course-display-title" id="course-main-title">Loading Course...</div>
-            </div>
-            
-            <div class="module-list" id="sidebar-sections">
-                <!-- यहाँ जावास्क्रिप्ट से डायनामिक फोल्डर्स/ड्रॉपडाउन लिस्ट आएगी -->
-            </div>
-            
-            <div class="back-dashboard">
-                <a href="dashboard.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
-            </div>
-        </aside>
+    .p10x-tab-btn:hover {
+      color: var(--p10x-text);
+      border-color: #334155;
+    }
 
-        <!-- दाएँ हाथ का कंटेंट बॉक्स -->
-        <main class="main-content">
-            <div class="content-card" id="live-content">
-                <!-- यहाँ पर क्लिक करने से असली कोड/नोट्स लोड होंगे -->
-            </div>
-        </main>
+    .p10x-tab-btn.active {
+      background: var(--p10x-neon-dim);
+      color: var(--p10x-neon);
+      border-color: var(--p10x-neon);
+      box-shadow: var(--p10x-neon-glow);
+    }
+
+    .p10x-view-panel {
+      display: none;
+    }
+
+    .p10x-view-panel.active {
+      display: block;
+    }
+
+    /* Module Header Banner */
+    .p10x-banner {
+      background: linear-gradient(135deg, #0b1220 0%, #0f172a 65%, rgba(34, 197, 94, 0.12) 100%);
+      border: 1px solid var(--p10x-border);
+      border-left: 4px solid var(--p10x-neon);
+      border-radius: var(--p10x-radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .p10x-banner-tag {
+      font-family: var(--p10x-font-mono);
+      font-size: 11.5px;
+      color: var(--p10x-neon);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .p10x-banner h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: var(--p10x-text);
+    }
+
+    .p10x-banner p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--p10x-muted);
+    }
+
+    /* Topic Collapsible Cards */
+    .p10x-card {
+      background: var(--p10x-surface);
+      border: 1px solid var(--p10x-border);
+      border-radius: var(--p10x-radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .p10x-card.is-completed {
+      border-color: rgba(34, 197, 94, 0.55);
+    }
+
+    .p10x-card-header {
+      background: var(--p10x-surface-2);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .p10x-card-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .p10x-done-badge {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--p10x-neon);
+      background: var(--p10x-neon-dim);
+      border: 1px solid var(--p10x-neon);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .p10x-card.is-completed .p10x-done-badge {
+      display: inline-block;
+    }
+
+    .p10x-chevron {
+      font-size: 12px;
+      color: var(--p10x-neon);
+      font-weight: 700;
+    }
+
+    .p10x-card-body {
+      padding: 18px 20px;
+      display: block;
+    }
+
+    .p10x-card.collapsed .p10x-card-body {
+      display: none;
+    }
+
+    .p10x-subhead {
+      margin: 18px 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--p10x-neon);
+      border-bottom: 1px solid var(--p10x-border);
+      padding-bottom: 4px;
+    }
+
+    .p10x-card-body p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--p10x-text);
+    }
+
+    .p10x-card-body ul,
+    .p10x-card-body ol {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      font-size: 13.8px;
+    }
+
+    .p10x-card-body li {
+      margin-bottom: 5px;
+    }
+
+    .p10x-code-inline {
+      font-family: var(--p10x-font-mono);
+      background: var(--p10x-surface-2);
+      color: var(--p10x-neon);
+      border: 1px solid var(--p10x-border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+
+    /* Comparison Table */
+    .p10x-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border: 1px solid var(--p10x-border);
+      border-radius: 10px;
+    }
+
+    .p10x-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .p10x-table th,
+    .p10x-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--p10x-border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .p10x-table th {
+      background: var(--p10x-surface-2);
+      color: var(--p10x-neon);
+      font-weight: 700;
+    }
+
+    .p10x-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Action Bar inside each Section: AI Explain Simply + Mark Complete */
+    .p10x-section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--p10x-border);
+    }
+
+    .p10x-btn {
+      background: var(--p10x-surface-2);
+      color: var(--p10x-text);
+      border: 1px solid var(--p10x-border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .p10x-btn:hover {
+      border-color: var(--p10x-neon);
+      color: var(--p10x-neon);
+    }
+
+    .p10x-btn.ai-btn {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--p10x-info);
+      background: var(--p10x-info-dim);
+    }
+
+    .p10x-btn.complete-btn {
+      background: var(--p10x-neon-dim);
+      border-color: var(--p10x-neon);
+      color: var(--p10x-neon);
+    }
+
+    .p10x-btn.complete-btn.done {
+      background: var(--p10x-neon);
+      color: #020617;
+    }
+
+    /* AI Helper Box */
+    .p10x-ai-box {
+      display: none;
+      margin-top: 12px;
+      background: #060b16;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-left: 4px solid var(--p10x-info);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+
+    .p10x-ai-box.open {
+      display: block;
+    }
+
+    .p10x-ai-title {
+      font-weight: 700;
+      color: var(--p10x-info);
+      margin-bottom: 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Live C Sandbox */
+    .p10x-sandbox-card {
+      background: var(--p10x-surface);
+      border: 1px solid var(--p10x-border);
+      border-radius: var(--p10x-radius);
+      padding: 18px 20px;
+    }
+
+    .p10x-editor {
+      width: 100%;
+      min-height: 220px;
+      background: #020617;
+      color: #e2e8f0;
+      font-family: var(--p10x-font-mono);
+      font-size: 13.5px;
+      line-height: 1.55;
+      border: 1px solid var(--p10x-border);
+      border-radius: 10px;
+      padding: 14px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .p10x-editor:focus {
+      border-color: var(--p10x-neon);
+      box-shadow: var(--p10x-neon-glow);
+    }
+
+    .p10x-terminal {
+      margin-top: 14px;
+      background: #010409;
+      border: 1px solid var(--p10x-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: var(--p10x-font-mono);
+      font-size: 13px;
+    }
+
+    .p10x-terminal-hdr {
+      color: var(--p10x-muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .p10x-terminal-out {
+      margin: 0;
+      white-space: pre-wrap;
+      color: var(--p10x-neon);
+    }
+
+    /* Quiz Arena */
+    .p10x-quiz-item {
+      background: var(--p10x-surface);
+      border: 1px solid var(--p10x-border);
+      border-radius: var(--p10x-radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .p10x-quiz-q {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+    }
+
+    .p10x-quiz-opts label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13.8px;
+      border: 1px solid transparent;
+      margin-bottom: 5px;
+    }
+
+    .p10x-quiz-opts label:hover {
+      background: var(--p10x-surface-2);
+      border-color: var(--p10x-border);
+    }
+
+    .p10x-quiz-fb {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .p10x-quiz-fb.correct {
+      display: block;
+      background: var(--p10x-neon-dim);
+      color: var(--p10x-neon);
+      border: 1px solid var(--p10x-neon);
+    }
+
+    .p10x-quiz-fb.wrong {
+      display: block;
+      background: var(--p10x-danger-dim);
+      color: #fca5a5;
+      border: 1px solid var(--p10x-danger);
+    }
+
+    @media (max-width: 640px) {
+      #p10x-mod1-app {
+        padding: 12px;
+      }
+      .p10x-card-header {
+        padding: 12px 14px;
+      }
+      .p10x-card-body {
+        padding: 14px;
+      }
+    }
+  </style>
+
+  <!-- Top Gamification Bar -->
+  <div class="p10x-gamify-bar">
+    <div class="p10x-gamify-meta">
+      <span class="p10x-pill xp" id="p10xXpBadge">0 XP</span>
+      <span class="p10x-pill level" id="p10xLevelBadge">Beginner</span>
+      <span class="p10x-pill" id="p10xTopicsBadge">0/5 Topics Done</span>
+    </div>
+    <div class="p10x-progress-wrap">
+      <div class="p10x-progress-label">
+        <span>Module 1 Completion</span>
+        <span id="p10xPctLabel">0%</span>
+      </div>
+      <div class="p10x-progress-track">
+        <div class="p10x-progress-fill" id="p10xPctFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="p10x-mode-tabs" role="tablist">
+    <button type="button" class="p10x-tab-btn active" data-tab="concept" onclick="p10xSwitchTab('concept')">Concept Guide</button>
+    <button type="button" class="p10x-tab-btn" data-tab="sandbox" onclick="p10xSwitchTab('sandbox')">Live C Sandbox</button>
+    <button type="button" class="p10x-tab-btn" data-tab="quiz" onclick="p10xSwitchTab('quiz')">Quiz Arena (+50 XP)</button>
+  </div>
+
+  <!-- =================================================================
+       TAB 1: CONCEPT GUIDE (1.1 to 1.5 + Summary, Glossary, MCQs)
+       ================================================================= -->
+  <div class="p10x-view-panel active" id="p10x-panel-concept">
+    <div class="p10x-banner">
+      <div class="p10x-banner-tag">Course Portal | Program10X • Programming C with AI • Module 1</div>
+      <h2>Module 1: Introduction to Computer Fundamentals</h2>
+      <p><strong>Learning Objectives:</strong> Computer basics samajhna • Hardware components define karna • Compiler aur Interpreter mein fark samajhna • Operating System concept aur uske core functions analyse karna.</p>
     </div>
 
-    <!-- डेटा सोर्स फ़ाइल लिंक -->
-    <script src="course-data.js"></script>
-    <script>
-        const urlParams = new URLSearchParams(window.location.search);
-        const courseKey = urlParams.get('course');
+    <!-- 1.1 Basic Computer Organisation -->
+    <div class="p10x-card" id="p10x-sec-1-1">
+      <div class="p10x-card-header" onclick="p10xToggleCard('p10x-sec-1-1')">
+        <h3 class="p10x-card-title">
+          <span>1.1 Basic Computer Organisation</span>
+          <span class="p10x-done-badge">Completed</span>
+        </h3>
+        <span class="p10x-chevron">▾</span>
+      </div>
+      <div class="p10x-card-body">
+        <p><strong>Basic Computer Organisation</strong> ek computer system ke hardware aur software architecture ka layout batata hai jisme data input, processing, storage, aur output ke beech coordination hota hai. Computer ek electronic device hai jo stored program ke instructions ko execute karke raw data ko meaningful information mein convert karta hai.</p>
 
-        if (courseKey && allCourses[courseKey]) {
-            const currentCourse = allCourses[courseKey];
-            
-            // मुख्य टाइटल सेट करें
-            document.getElementById("course-main-title").innerText = currentCourse.title;
+        <h4 class="p10x-subhead">Core Functional Units & Motherboard</h4>
+        <ul>
+          <li><strong>Input Unit:</strong> User se data aur instructions ko machine-readable binary signals (0s aur 1s) mein convert karke memory/system ko bhejta hai.</li>
+          <li><strong>Central Processing Unit (CPU):</strong> Computer ka brain jo instructions fetch, decode, aur execute karta hai. Iske do main parts hain:
+            <ul>
+              <li><strong>ALU (Arithmetic and Logic Unit):</strong> Arithmetic operations (<code class="p10x-code-inline">+</code>, <code class="p10x-code-inline">-</code>, <code class="p10x-code-inline">*</code>, <code class="p10x-code-inline">/</code>) aur logical operations (<code class="p10x-code-inline">AND</code>, <code class="p10x-code-inline">OR</code>, <code class="p10x-code-inline">NOT</code>) execute karta hai.</li>
+              <li><strong>CU (Control Unit):</strong> Input, output, memory, aur ALU ke beech control signals bhejkar execution flow coordinate karta hai.</li>
+            </ul>
+          </li>
+          <li><strong>Memory Unit:</strong> Data aur instructions store karta hai. <strong>Primary Memory</strong> (RAM—volatile fast read/write memory; ROM—non-volatile read-only startup instructions) CPU se directly connected hoti hai, jabki <strong>Secondary Storage</strong> (HDD, SSD, optical/flash storage) permanent data rakhti hai.</li>
+          <li><strong>Output Unit:</strong> Processed binary results ko human-readable form (monitor soft copy ya printer hard copy) mein present karta hai.</li>
+          <li><strong>Motherboard:</strong> Main printed circuit board (PCB) jo CPU, RAM, storage interfaces, expansion slots, aur system buses ko physically aur electrically connect karta hai.</li>
+        </ul>
 
-            const sectionsContainer = document.getElementById("sidebar-sections");
-            
-            // Amigo स्टाइल स्ट्रक्चर बनाना 
-            // डेटा को लूप करके ड्रॉपडाउन सेक्शन्स बनाना
-            const sectionDiv = document.createElement("div");
-            sectionDiv.className = "module-section";
+        <h4 class="p10x-subhead">14 Key Characteristics of a Computer</h4>
+        <ol>
+          <li><strong>High Speed:</strong> Millions/billions instructions per second (microseconds, nanoseconds, picoseconds mein).</li>
+          <li><strong>High Accuracy:</strong> Correct logic aur valid input par error-free calculation.</li>
+          <li><strong>Reliability (GIGO Principle):</strong> Same input/instructions par consistent output; <em>Garbage In, Garbage Out</em>—galat input/logic se galat output aayega.</li>
+          <li><strong>Diligence:</strong> Bina thake ya bore hue continuous repetitive tasks perform karne ki capacity.</li>
+          <li><strong>Memory Capacity:</strong> Primary aur secondary memory mein large data/instructions store aur retrieve karna.</li>
+          <li><strong>Programmability:</strong> Stored program instructions (John von Neumann architecture concept, 1945) ke hisab se different tasks execute karna.</li>
+          <li><strong>Automation:</strong> Defined workflow ke hisab se minimal manual intervention ke saath execution.</li>
+          <li><strong>Learnability:</strong> Data/patterns aur AI/ML models ke through adaptive capability.</li>
+          <li><strong>Versatility:</strong> Education, banking, engineering, scientific simulation, aur media jaise multiple domains mein kaam karna.</li>
+          <li><strong>Zero Emotion:</strong> Human emotions, frustration, ya fatigue se free deterministic execution.</li>
+          <li><strong>Consistency:</strong> Repeated runs mein identical rules ke saath stable behavior.</li>
+          <li><strong>Flexibility:</strong> Different data types aur programming languages ke saath adapt hona.</li>
+          <li><strong>Precision / Time Scale:</strong> Sub-microsecond aur nanosecond level timing/computation.</li>
+          <li><strong>No I.Q.:</strong> Computer ke paas khud ki intelligence ya independent decision-making nahi hoti; woh sirf programmed instructions follow karta hai.</li>
+        </ol>
 
-            const headerDiv = document.createElement("div");
-            headerDiv.className = "module-header";
-            headerDiv.innerHTML = `<span>Contents</span> <i class="fa-solid fa-chevron-down"></i>`;
-            sectionDiv.appendChild(headerDiv);
+        <h4 class="p10x-subhead">History & 5 Generations of Computers</h4>
+        <p><strong>Early Computing Milestones:</strong> Abacus (mechanical counting frame), Napier's Bones (John Napier, 1617), Slide Rule (Edmund Gunter), Pascaline (Blaise Pascal adding/subtracting machine), Leibniz Calculator (Gottfried Leibniz), Jacquard Punch Card (1801 binary hole concept), Charles Babbage (Difference & Analytical Engine — <em>Father of Computer</em>) with Lady Ada Lovelace, aur Hollerith Tabulating Machine.</p>
+        <ul>
+          <li><strong>1st Generation (Vacuum Tubes):</strong> Bulky vacuum tubes, high power/heat, slow speed (milliseconds), machine language (0s & 1s), magnetic drums/punch cards (e.g., UNIVAC, IBM 650).</li>
+          <li><strong>2nd Generation (Transistors):</strong> Transistors ne vacuum tubes ko replace kiya—smaller, faster (microseconds), kam heat, magnetic core memory, aur high-level languages jaise FORTRAN aur COBOL aayin (e.g., IBM 1401).</li>
+          <li><strong>3rd Generation (Integrated Circuits - IC):</strong> Multiple transistors ek silicon chip par (SSI, MSI, LSI), nanoseconds speed, minicomputers (DEC PDP-8) aur IBM System/360 family.</li>
+          <li><strong>4th Generation (Microprocessors):</strong> VLSI/microprocessor chip par poora CPU, semiconductor RAM/ROM/PROM memory, PCs, workstations, GUI aur networking growth.</li>
+          <li><strong>5th Generation (AI & Knowledge Systems):</strong> Artificial Intelligence, parallel processing, natural interaction, pattern recognition, aur intelligent automation.</li>
+        </ul>
 
-            const itemsContainer = document.createElement("div");
-            itemsContainer.className = "module-items";
+        <h4 class="p10x-subhead">Classification of Computers</h4>
+        <ul>
+          <li><strong>Supercomputers:</strong> Ultra-high-speed scientific/weather/aerospace/simulation systems (GFLOPS/TFLOPS scale).</li>
+          <li><strong>Mainframe Computers:</strong> Enterprise transaction processing aur large multi-user databases ke liye high-reliability systems.</li>
+          <li><strong>Minicomputers:</strong> Departmental/mid-size multi-user systems (mainframe aur microcomputer ke beech).</li>
+          <li><strong>Microcomputers:</strong> Personal Computers (PCs), desktops, laptops, notebooks, tablets/PDAs, aur embedded systems (appliance/automotive controllers).</li>
+        </ul>
 
-            currentCourse.modules.forEach((mod, index) => {
-                const itemLink = document.createElement("a");
-                itemLink.href = "#";
-                itemLink.className = `menu-item ${index === 0 ? 'active' : ''}`;
-                itemLink.innerHTML = `<i class="fa-regular fa-circle"></i> <span>${mod.name}</span>`;
-                
-                itemLink.onclick = function(e) {
-                    e.preventDefault();
-                    document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('active'));
-                    itemLink.classList.add('active');
-                    
-                    // कंटेंट बदलें
-                    document.getElementById("live-content").innerHTML = mod.content;
-                };
+        <div class="p10x-section-actions">
+          <button type="button" class="p10x-btn ai-btn" onclick="p10xToggleAi('1-1')">🤖 AI Explain Simply</button>
+          <button type="button" class="p10x-btn complete-btn" id="p10x-comp-btn-1-1" onclick="p10xToggleComplete('1-1')">Mark as Complete (+50 XP)</button>
+        </div>
+        <div class="p10x-ai-box" id="p10x-ai-1-1"></div>
+      </div>
+    </div>
 
-                itemsContainer.appendChild(itemLink);
-            });
+    <!-- 1.2 Computer Hardware Components -->
+    <div class="p10x-card" id="p10x-sec-1-2">
+      <div class="p10x-card-header" onclick="p10xToggleCard('p10x-sec-1-2')">
+        <h3 class="p10x-card-title">
+          <span>1.2 Computer Hardware Components</span>
+          <span class="p10x-done-badge">Completed</span>
+        </h3>
+        <span class="p10x-chevron">▾</span>
+      </div>
+      <div class="p10x-card-body">
+        <p><strong>Hardware</strong> computer system ke physical aur tangible components ko kehte hain jo data input, processing, storage, aur output ko execute karte hain.</p>
 
-            sectionDiv.appendChild(itemsContainer);
-            sectionsContainer.appendChild(sectionDiv);
+        <h4 class="p10x-subhead">Input Devices</h4>
+        <ul>
+          <li><strong>Keyboard:</strong> Alphanumeric keys, modifier keys, navigation keys, aur numeric keypad se text/commands input karta hai.</li>
+          <li><strong>Mouse & Trackball:</strong> Point-and-click GUI navigation ke liye pointing devices; trackball mein roller ball stationary base par rotate hoti hai.</li>
+          <li><strong>Light Pen & Touch Screen:</strong> Screen coordinates ya finger touch sensitivity se direct selection/drawing input.</li>
+          <li><strong>Game Controller:</strong> Gaming aur simulation mein directional/button/analog controls.</li>
+          <li><strong>OBR (Optical Bar Code Reader):</strong> Product/book/inventory barcodes ki vertical bars scan karke numeric/alphanumeric code decode karta hai.</li>
+          <li><strong>OCR (Optical Character Reader) & Image Scanner:</strong> Printed/typed characters ya physical documents/photos ko digital image ya editable text mein convert karte hain.</li>
+          <li><strong>Microphone, Voice Input & Digital Camera:</strong> Audio/voice signals aur digital photos/videos capture karne ke input devices.</li>
+        </ul>
 
-            // पहला पेज डिफ़ॉल्ट रूप से दिखाएं
-            if(currentCourse.modules.length > 0) {
-                document.getElementById("live-content").innerHTML = currentCourse.modules[0].content;
-            }
-        } else {
-            document.getElementById("live-content").innerHTML = "<h3>Course Not Found</h3><p>कृपया डैशबोर्ड पर वापस जाकर सही कोर्स चुनें।</p>";
+        <h4 class="p10x-subhead">Memory & ALU Operation</h4>
+        <p>Main memory addressable storage locations (words/bytes) mein rakhi jaati hai jahan CPU fast access karta hai, jabki CPU ke andar <strong>registers</strong> temporary operands hold karte hain. <strong>ALU</strong> registers mein rakhe operands par arithmetic aur logical operations karke result register ya memory mein store karta hai.</p>
+
+        <h4 class="p10x-subhead">Output Devices</h4>
+        <ul>
+          <li><strong>Monitors (VDU):</strong> Soft-copy visual display pixels aur resolution (e.g., VGA, SVGA) ke basis par; video controller/GPU display signal generate karta hai.</li>
+          <li><strong>Printers & Projectors:</strong> Printers paper par hard-copy output (text/graphics) dete hain; projectors large screen par display project karte hain.</li>
+          <li><strong>Speakers:</strong> Digital audio signals ko sound waves mein convert karte hain.</li>
+        </ul>
+
+        <div class="p10x-section-actions">
+          <button type="button" class="p10x-btn ai-btn" onclick="p10xToggleAi('1-2')">🤖 AI Explain Simply</button>
+          <button type="button" class="p10x-btn complete-btn" id="p10x-comp-btn-1-2" onclick="p10xToggleComplete('1-2')">Mark as Complete (+50 XP)</button>
+        </div>
+        <div class="p10x-ai-box" id="p10x-ai-1-2"></div>
+      </div>
+    </div>
+
+    <!-- 1.3 Types of Software -->
+    <div class="p10x-card" id="p10x-sec-1-3">
+      <div class="p10x-card-header" onclick="p10xToggleCard('p10x-sec-1-3')">
+        <h3 class="p10x-card-title">
+          <span>1.3 Types of Software</span>
+          <span class="p10x-done-badge">Completed</span>
+        </h3>
+        <span class="p10x-chevron">▾</span>
+      </div>
+      <div class="p10x-card-body">
+        <p><strong>Software</strong> instructions, programs, aur data ka collection hai jo hardware ko batata hai ki kaunsa task kaise perform karna hai.</p>
+
+        <h4 class="p10x-subhead">System Software vs. Application Software</h4>
+        <ul>
+          <li><strong>System Software:</strong> Operating System, device drivers, aur system utilities jo hardware manage karte hain aur application software ke chalne ka base environment banate hain.</li>
+          <li><strong>Application Software:</strong> End-user tasks ke liye banaye gaye programs jaise word processors, spreadsheets, presentation tools, browsers, media players, simulation tools, aur business/DBMS apps.</li>
+        </ul>
+
+        <h4 class="p10x-subhead">Licensing & Source Models</h4>
+        <ul>
+          <li><strong>Freeware:</strong> Bina cost ke use karne ke liye available software, lekin source code modify karne ki freedom aam taur par nahi hoti.</li>
+          <li><strong>Shareware:</strong> Trial period ya limited features ke saath free milta hai; full/continued use ke liye license fee deni hoti hai.</li>
+          <li><strong>Open Source vs. Closed Source:</strong> Open-source mein source code inspect, modify, aur distribute karne ki permission hoti hai; closed-source proprietary hota hai jiska source code restricted rehta hai.</li>
+        </ul>
+
+        <h4 class="p10x-subhead">Compiler vs. Interpreter (Comparison Table)</h4>
+        <div class="p10x-table-wrap">
+          <table class="p10x-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Compiler</th>
+                <th>Interpreter</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Translation Method</strong></td>
+                <td>Poore high-level source program ko ek saath machine/object code mein translate karta hai.</td>
+                <td>Source code ko line-by-line / statement-by-statement translate aur execute karta hai.</td>
+              </tr>
+              <tr>
+                <td><strong>Execution Speed</strong></td>
+                <td>Compile hone ke baad execution fast hota hai (e.g., C, C++).</td>
+                <td>Har line ke runtime translation/execution ke kaaran execution slow hota hai.</td>
+              </tr>
+              <tr>
+                <td><strong>Error Detection & Debugging</strong></td>
+                <td>Compilation ke dauran syntax errors report karta hai; debugging comparatively complex ho sakti hai.</td>
+                <td>Jahan error aaye wahin turant ruk kar error dikhata hai; debugging interactive aur easy hoti hai.</td>
+              </tr>
+              <tr>
+                <td><strong>Object / Target Code</strong></td>
+                <td>Intermediate object code ya executable binary generate karta hai (extra disk/memory space lagti hai).</td>
+                <td>Usually alag se permanent object code file nahi banata; memory footprint compact ho sakta hai.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="p10x-subhead">Assembler, Linker & Loader</h4>
+        <ul>
+          <li><strong>Assembler:</strong> Assembly language mnemonics ko machine code (object file) mein convert karta hai.</li>
+          <li><strong>Linker:</strong> Multiple object files aur libraries ko combine karke ek executable program banata hai aur external symbol references resolve karta hai.</li>
+          <li><strong>Loader:</strong> Executable program ko RAM mein load karta hai, memory addresses relocate karta hai, aur execution start karne ke liye entry point par control transfer karta hai.</li>
+        </ul>
+
+        <div class="p10x-section-actions">
+          <button type="button" class="p10x-btn ai-btn" onclick="p10xToggleAi('1-3')">🤖 AI Explain Simply</button>
+          <button type="button" class="p10x-btn complete-btn" id="p10x-comp-btn-1-3" onclick="p10xToggleComplete('1-3')">Mark as Complete (+50 XP)</button>
+        </div>
+        <div class="p10x-ai-box" id="p10x-ai-1-3"></div>
+      </div>
+    </div>
+
+    <!-- 1.4 Operating System Concepts -->
+    <div class="p10x-card" id="p10x-sec-1-4">
+      <div class="p10x-card-header" onclick="p10xToggleCard('p10x-sec-1-4')">
+        <h3 class="p10x-card-title">
+          <span>1.4 Operating System Concepts</span>
+          <span class="p10x-done-badge">Completed</span>
+        </h3>
+        <span class="p10x-chevron">▾</span>
+      </div>
+      <div class="p10x-card-body">
+        <p><strong>Operating System (OS)</strong> user aur computer hardware ke beech bridge/interface hai jo resources ko efficiently allocate karta hai aur programs ke execution ko safely control karta hai.</p>
+
+        <h4 class="p10x-subhead">User View vs. System View</h4>
+        <ul>
+          <li><strong>User View:</strong> Ease of use, responsiveness, aur task completion par focus (desktop/laptop mein personal convenience; mobile/touch devices mein interactive UI; embedded systems mein minimal/no direct user interaction).</li>
+          <li><strong>System View:</strong> OS ek <strong>resource allocator</strong> (CPU, memory, I/O devices ka fair/prioritised distribution) aur <strong>control program</strong> (I/O operations aur user programs ko regulate karke errors aur unauthorised access rokna) ke roop mein kaam karta hai.</li>
+        </ul>
+
+        <h4 class="p10x-subhead">5 Core Functions of Operating System</h4>
+        <ol>
+          <li><strong>Process Management:</strong> Running program (process) ka lifecycle manage karna:
+            <ul>
+              <li><strong>Process States:</strong> New, Ready, Executing/Running, Waiting, Blocked, Suspended, aur Terminated.</li>
+              <li><strong>PCB (Process Control Block):</strong> Process ID, state, program counter, CPU registers, memory limits/tables, scheduling priority, aur I/O status store karne wala data block.</li>
+              <li><strong>Scheduling:</strong> Long-term, medium-term, aur short-term (CPU) schedulers ke through FCFS, SJF, Priority, ya Round Robin algorithms se CPU allocate karna.</li>
+              <li><strong>Synchronisation & IPC:</strong> Critical section mein race condition rokne ke liye locks/semaphores/Peterson's solution; processes ke beech data exchange ke liye <em>Interprocess Communication (IPC)</em>—shared memory aur message passing.</li>
+              <li><strong>Deadlock:</strong> Jab processes ek-doosre ke held resources ka wait karte hue ruk jayein (mutual exclusion, hold-and-wait, no preemption); prevention, avoidance, detection/recovery, ya ignore strategies use hoti hain.</li>
+            </ul>
+          </li>
+          <li><strong>Memory Management:</strong> Main memory (RAM) ka allocation aur deallocation, relocation, protection, sharing, aur fragmentation control via paging, segmentation, aur swapping.</li>
+          <li><strong>File Management:</strong> Files aur directories ka creation, naming, reading, writing, permissions, aur file systems (e.g., FAT, NTFS) ke through storage organization.</li>
+          <li><strong>Device Management:</strong> I/O devices aur device controllers (command, status, data registers) ko OS <strong>device drivers</strong> ke zariye control aur schedule karna.</li>
+          <li><strong>Security Management:</strong> Authentication, access control/permissions, process isolation, aur network/system protection se unauthorised access aur tampering rokna.</li>
+        </ol>
+
+        <h4 class="p10x-subhead">Types of Operating Systems</h4>
+        <p>Batch OS, Time-Sharing / Multitasking OS, Multi-user OS, Real-Time OS (Hard aur Soft RTOS), Multiprocessor OS, Distributed/Network OS, aur Mobile/Embedded OS.</p>
+
+        <div class="p10x-section-actions">
+          <button type="button" class="p10x-btn ai-btn" onclick="p10xToggleAi('1-4')">🤖 AI Explain Simply</button>
+          <button type="button" class="p10x-btn complete-btn" id="p10x-comp-btn-1-4" onclick="p10xToggleComplete('1-4')">Mark as Complete (+50 XP)</button>
+        </div>
+        <div class="p10x-ai-box" id="p10x-ai-1-4"></div>
+      </div>
+    </div>
+
+    <!-- 1.5 Case Study: Linux + Summary, Glossary, MCQs -->
+    <div class="p10x-card" id="p10x-sec-1-5">
+      <div class="p10x-card-header" onclick="p10xToggleCard('p10x-sec-1-5')">
+        <h3 class="p10x-card-title">
+          <span>1.5 Case Study: Linux + Summary, Glossary & MCQs</span>
+          <span class="p10x-done-badge">Completed</span>
+        </h3>
+        <span class="p10x-chevron">▾</span>
+      </div>
+      <div class="p10x-card-body">
+        <p><strong>Linux</strong> (1991 mein Linus Torvalds dwara start kiya gaya open-source kernel) servers, cloud infrastructure, development workstations, aur embedded devices mein widely use hota hai (Ubuntu, RHEL, CentOS distributions ke saath).</p>
+        <ul>
+          <li><strong>Key Advantages:</strong> Cost efficiency (open-source licensing), high stability & long uptime, strong multi-user permission/security model, deep customization, aur consistent dev-to-production toolchain.</li>
+          <li><strong>Challenges:</strong> Initial CLI/administration learning curve, kuch proprietary/Windows-only tools ki compatibility, aur multiple distributions ke beech variation.</li>
+        </ul>
+
+        <h4 class="p10x-subhead">Module 1 Summary</h4>
+        <p>Computer system hardware (input, CPU with ALU & CU, primary/secondary memory, output, motherboard) aur software (system vs. application software, translators/linkers/loaders, aur OS) ka coordinated system hai. OS process, memory, file, device, aur security management ke saath multi-tasking aur resource control ensure karta hai.</p>
+
+        <h4 class="p10x-subhead">Glossary (Key Terms)</h4>
+        <ul>
+          <li><strong>CPU / ALU / CU:</strong> Central Processing Unit; Arithmetic & Logic Unit; Control Unit.</li>
+          <li><strong>RAM / ROM / SSD:</strong> Volatile working memory; non-volatile read-only memory; solid-state storage drive.</li>
+          <li><strong>Compiler / Interpreter / Linker / Loader:</strong> Whole-program translator; line-by-line translator; object/library combiner; memory program loader.</li>
+          <li><strong>PCB / Deadlock / IPC:</strong> Process Control Block; circular resource-wait lock state; Interprocess Communication.</li>
+        </ul>
+
+        <h4 class="p10x-subhead">Check Your Understanding (5 MCQs + Answer Key)</h4>
+        <ol>
+          <li><strong>CPU ke kaunse do main components milkar instructions execute aur control karte hain?</strong> — (a) RAM & ROM (b) ALU & CU (c) Monitor & Printer (d) Linker & Loader</li>
+          <li><strong>Kaunsa translator source code ko line-by-line translate aur execute karta hai?</strong> — (a) Compiler (b) Assembler (c) Interpreter (d) Loader</li>
+          <li><strong>Process Control Block (PCB) ka primary role kya hai?</strong> — (a) Disk format karna (b) Process state, registers, PC aur scheduling info store karna (c) Monitor brightness badhana (d) Source code compile karna</li>
+          <li><strong>Executable program ko main memory (RAM) mein load karke execution start kaun karta hai?</strong> — (a) Loader (b) Spreadsheet (c) OCR (d) BIOS battery</li>
+          <li><strong>Linux kernel ki shuruat kisne ki thi?</strong> — (a) Dennis Ritchie (b) Linus Torvalds (c) Charles Babbage (d) Blaise Pascal</li>
+        </ol>
+        <p><strong>Answer Key:</strong> 1. (b)  |  2. (c)  |  3. (b)  |  4. (a)  |  5. (b)</p>
+
+        <div class="p10x-section-actions">
+          <button type="button" class="p10x-btn ai-btn" onclick="p10xToggleAi('1-5')">🤖 AI Explain Simply</button>
+          <button type="button" class="p10x-btn complete-btn" id="p10x-comp-btn-1-5" onclick="p10xToggleComplete('1-5')">Mark as Complete (+50 XP)</button>
+        </div>
+        <div class="p10x-ai-box" id="p10x-ai-1-5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       TAB 2: LIVE C SANDBOX (First printf() Program + Simulated Output)
+       ================================================================= -->
+  <div class="p10x-view-panel" id="p10x-panel-sandbox">
+    <div class="p10x-sandbox-card">
+      <h3 style="margin:0 0 6px; font-size:18px;">Live C Sandbox — First <code class="p10x-code-inline">printf()</code> Program</h3>
+      <p style="margin:0 0 14px; font-size:13.5px; color:var(--p10x-muted);">
+        Yahan C ka basic <code class="p10x-code-inline">printf()</code> program edit karein aur <strong>Run Code</strong> click karke simulated terminal output check karein.
+      </p>
+
+      <textarea id="p10xCodeEditor" class="p10x-editor" spellcheck="false">#include <stdio.h>
+
+int main() {
+    printf("Welcome to Program10X - Programming C with AI!\\n");
+    printf("Module 1: Computer Fundamentals Ready.\\n");
+    return 0;
+}</textarea>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+        <button type="button" class="p10x-btn complete-btn" onclick="p10xRunSandbox()">▶ Run Code (Simulate)</button>
+        <button type="button" class="p10x-btn" onclick="p10xResetSandbox()">Reset Default Code</button>
+      </div>
+
+      <div class="p10x-terminal">
+        <div class="p10x-terminal-hdr">
+          <span>Simulated C Terminal Output</span>
+          <span id="p10xSandboxStatus">Ready</span>
+        </div>
+        <pre class="p10x-terminal-out" id="p10xTerminalOut">Welcome to Program10X - Programming C with AI!
+Module 1: Computer Fundamentals Ready.
+
+[Process exited with status 0]</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       TAB 3: QUIZ ARENA (+50 XP)
+       ================================================================= -->
+  <div class="p10x-view-panel" id="p10x-panel-quiz">
+    <div class="p10x-banner">
+      <div class="p10x-banner-tag">Interactive Assessment • Module 1</div>
+      <h2>Quiz Arena (+50 XP Reward)</h2>
+      <p>Har question ka sahi jawab select karein—instant feedback aur explanation milega, aur quiz complete karne par <strong>+50 XP</strong> add hoga.</p>
+    </div>
+
+    <div id="p10xQuizList"></div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:10px;">
+      <button type="button" class="p10x-btn complete-btn" id="p10xClaimQuizBtn" onclick="p10xSubmitQuizArena()">Submit & Claim +50 XP</button>
+      <span id="p10xQuizScoreText" style="font-size:13.5px; font-weight:700; color:var(--p10x-muted);">Score: 0 / 5</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const P10X_STORAGE_KEY = "p10x_cprog_mod1_state_v1";
+      const TOPIC_IDS = ["1-1", "1-2", "1-3", "1-4", "1-5"];
+
+      const AI_SUMMARIES = {
+        "1-1": {
+          summary: "Computer ek electronic machine hai jo Input -> CPU (ALU + CU) -> Memory (RAM/ROM/Storage) -> Output cycle par kaam karti hai aur motherboard se sab parts connect hote hain. 14 characteristics, 1st–5th generations, aur computer types exam ke core topics hain.",
+          terms: "ALU, CU, RAM, ROM, Motherboard, GIGO, Vacuum Tubes, Transistors, IC, Microprocessor"
+        },
+        "1-2": {
+          summary: "Input devices (keyboard, mouse, OCR, OBR, scanner) user data ko binary mein badalte hain; registers aur ALU calculations karte hain; output devices (monitor, printer, speaker) result dikhate hain.",
+          terms: "Keyboard, Mouse, Trackball, OCR, OBR, Registers, ALU, VDU / Monitor, Printer"
+        },
+        "1-3": {
+          summary: "System software (OS, utilities) platform deta hai aur application software user tasks karta hai. Compiler poora code ek saath translate karke fast run deta hai, jabki interpreter line-by-line translate/debug karta hai; assembler, linker, aur loader build-to-memory execution poore karte hain.",
+          terms: "System Software, Application Software, Open/Closed Source, Compiler, Interpreter, Assembler, Linker, Loader"
+        },
+        "1-4": {
+          summary: "OS user view (usability) aur system view (resource allocator + control program) dono sambhalta hai. Iske 5 core functions—Process (states, PCB, scheduling, sync, IPC, deadlock), Memory, File, Device, aur Security management—sabse important hain.",
+          terms: "Process States, PCB, CPU Scheduling, Semaphore/IPC, Deadlock, Paging/Segmentation, File System, Device Driver"
+        },
+        "1-5": {
+          summary: "Linux ek open-source kernel hai jo servers, cloud, aur development mein high stability, security, aur cost efficiency deta hai; end mein summary, glossary, aur 5 MCQs revision ke liye diye gaye hain.",
+          terms: "Linux Kernel, Open Source, Distribution, PCB, Loader, ALU/CU"
         }
-    </script>
-</body>
-</html>
+      };
+
+      const QUIZ_DATA = [
+        {
+          q: "1. CPU ke andar arithmetic (+, -, *, /) aur logical (AND, OR, NOT) operations kaun karta hai?",
+          opts: ["Control Unit (CU)", "Arithmetic and Logic Unit (ALU)", "ROM Chip", "Device Driver"],
+          ans: 1,
+          exp: "ALU arithmetic aur logical operations execute karta hai, jabki CU control signals bhejta hai."
+        },
+        {
+          q: "2. Kaunsa statement Compiler aur Interpreter ke beech sahi difference dikhata hai?",
+          opts: [
+            "Compiler line-by-line aur Interpreter poora code ek saath chalata hai",
+            "Compiler poore program ko translate karke fast execution deta hai; Interpreter line-by-line translate/debug karta hai",
+            "Interpreter sirf hardware drivers banata hai",
+            "Compiler RAM ko permanent storage bana deta hai"
+          ],
+          ans: 1,
+          exp: "Compiler whole-program compilation se fast execution deta hai aur interpreter line-by-line instant error feedback deta hai."
+        },
+        {
+          q: "3. Executable program ko main memory (RAM) mein load karke execution shuru karne ka kaam kiska hai?",
+          opts: ["Assembler", "Linker", "Loader", "Spreadsheet"],
+          ans: 2,
+          exp: "Loader executable program ko RAM mein load aur relocate karke execution start karta hai."
+        },
+        {
+          q: "4. Process Control Block (PCB) mein kaunsi information rakhi jaati hai?",
+          opts: [
+            "Process state, program counter, registers, memory info aur scheduling priority",
+            "Sirf monitor ke pixels ki sankhya",
+            "Keyboard ki physical keys",
+            "Printer ki ink level"
+          ],
+          ans: 0,
+          exp: "PCB har process ka context (state, PC, registers, memory, scheduling, I/O info) store karta hai."
+        },
+        {
+          q: "5. Deadlock ki situation kab ban sakti hai?",
+          opts: [
+            "Jab sab processes bina wait kiye turant terminate ho jayein",
+            "Jab processes ek-doosre ke held resources ka wait karte hue block ho jayein",
+            "Jab CPU speed 0 ho jaye",
+            "Jab file ka naam rename ho jaye"
+          ],
+          ans: 1,
+          exp: "Deadlock mein processes circular wait mein phas jaate hain kyunki unhe aage badhne ke liye doosre process ke paas locked resource chahiye hota hai."
+        }
+      ];
+
+      const DEFAULT_CODE = `#include <stdio.h>
+
+int main() {
+    printf("Welcome to Program10X - Programming C with AI!\\n");
+    printf("Module 1: Computer Fundamentals Ready.\\n");
+    return 0;
+}`;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(P10X_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              completedTopics: Array.isArray(parsed.completedTopics) ? parsed.completedTopics : [],
+              quizBonusClaimed: Boolean(parsed.quizBonusClaimed),
+              extraXp: Number(parsed.extraXp) || 0
+            };
+          }
+        } catch (e) {}
+        return { completedTopics: [], quizBonusClaimed: false, extraXp: 0 };
+      }
+
+      let state = loadState();
+
+      function saveAndRender() {
+        try {
+          localStorage.setItem(P10X_STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+
+        const topicXp = state.completedTopics.length * 50;
+        const quizXp = state.quizBonusClaimed ? 50 : 0;
+        const totalXp = topicXp + quizXp + state.extraXp;
+
+        let level = "Beginner";
+        if (totalXp >= 250) {
+          level = "OS Pro";
+        } else if (totalXp >= 100) {
+          level = "Logic Builder";
+        }
+
+        const doneCount = state.completedTopics.length;
+        const pct = Math.round((doneCount / TOPIC_IDS.length) * 100);
+
+        document.getElementById("p10xXpBadge").textContent = totalXp + " XP";
+        document.getElementById("p10xLevelBadge").textContent = level;
+        document.getElementById("p10xTopicsBadge").textContent = doneCount + "/" + TOPIC_IDS.length + " Topics Done";
+        document.getElementById("p10xPctLabel").textContent = pct + "%";
+        document.getElementById("p10xPctFill").style.width = pct + "%";
+
+        TOPIC_IDS.forEach(function(tid) {
+          const card = document.getElementById("p10x-sec-" + tid);
+          const btn = document.getElementById("p10x-comp-btn-" + tid);
+          const isDone = state.completedTopics.indexOf(tid) !== -1;
+          if (card) card.classList.toggle("is-completed", isDone);
+          if (btn) {
+            btn.classList.toggle("done", isDone);
+            btn.textContent = isDone ? "Completed (+50 XP)" : "Mark as Complete (+50 XP)";
+          }
+        });
+      }
+
+      window.p10xToggleComplete = function(tid) {
+        const idx = state.completedTopics.indexOf(tid);
+        if (idx === -1) {
+          state.completedTopics.push(tid);
+        } else {
+          state.completedTopics.splice(idx, 1);
+        }
+        saveAndRender();
+      };
+
+      window.p10xToggleCard = function(cardId) {
+        const card = document.getElementById(cardId);
+        if (!card) return;
+        card.classList.toggle("collapsed");
+        const chev = card.querySelector(".p10x-chevron");
+        if (chev) {
+          chev.innerHTML = card.classList.contains("collapsed") ? "▸" : "▾";
+        }
+      };
+
+      window.p10xToggleAi = function(tid) {
+        const box = document.getElementById("p10x-ai-" + tid);
+        const info = AI_SUMMARIES[tid];
+        if (!box || !info) return;
+        const isOpen = box.classList.contains("open");
+        if (isOpen) {
+          box.classList.remove("open");
+          return;
+        }
+        box.innerHTML =
+          '<div class="p10x-ai-title">🤖 AI Study Helper — Exam Summary</div>' +
+          '<p style="margin:0 0 8px;">' + info.summary + '</p>' +
+          '<div style="font-size:12.5px; color:#94a3b8;"><strong style="color:#f1f5f9;">Key Terms:</strong> ' + info.terms + '</div>';
+        box.classList.add("open");
+      };
+
+      window.p10xSwitchTab = function(tabName) {
+        document.querySelectorAll("#p10x-mod1-app .p10x-tab-btn").forEach(function(btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        document.querySelectorAll("#p10x-mod1-app .p10x-view-panel").forEach(function(panel) {
+          panel.classList.remove("active");
+        });
+        const target = document.getElementById("p10x-panel-" + tabName);
+        if (target) target.classList.add("active");
+      };
+
+      window.p10xRunSandbox = function() {
+        const code = document.getElementById("p10xCodeEditor").value;
+        const outEl = document.getElementById("p10xTerminalOut");
+        const statusEl = document.getElementById("p10xSandboxStatus");
+
+        const matches = Array.from(code.matchAll(/printf\s*\(\s*"([^"]*)"/g));
+        let lines = [];
+        matches.forEach(function(m) {
+          const raw = m[1].replace(/\\n/g, "\n").replace(/\\t/g, "\t");
+          lines.push(raw);
+        });
+
+        if (lines.length === 0) {
+          lines.push("[Simulated Output] Program executed cleanly (no literal printf string detected).");
+        }
+        outEl.textContent = lines.join("") + "\n[Process exited with status 0]";
+        statusEl.textContent = "Simulated at " + new Date().toLocaleTimeString();
+      };
+
+      window.p10xResetSandbox = function() {
+        document.getElementById("p10xCodeEditor").value = DEFAULT_CODE;
+        p10xRunSandbox();
+      };
+
+      function renderQuiz() {
+        const container = document.getElementById("p10xQuizList");
+        if (!container) return;
+        container.innerHTML = QUIZ_DATA.map(function(item, qIdx) {
+          const optsHtml = item.opts.map(function(opt, oIdx) {
+            return (
+              '<label>' +
+              '<input type="radio" name="p10x_q_' + qIdx + '" value="' + oIdx + '" onchange="p10xCheckSingleQ(' + qIdx + ')" />' +
+              '<span>' + opt + '</span>' +
+              '</label>'
+            );
+          }).join("");
+          return (
+            '<div class="p10x-quiz-item">' +
+            '<div class="p10x-quiz-q">' + item.q + '</div>' +
+            '<div class="p10x-quiz-opts">' + optsHtml + '</div>' +
+            '<div class="p10x-quiz-fb" id="p10x-qfb-' + qIdx + '"></div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      window.p10xCheckSingleQ = function(qIdx) {
+        const item = QUIZ_DATA[qIdx];
+        const chosen = document.querySelector('input[name="p10x_q_' + qIdx + '"]:checked');
+        const fb = document.getElementById("p10x-qfb-" + qIdx);
+        if (!chosen || !fb || !item) return;
+
+        const val = Number(chosen.value);
+        fb.classList.remove("correct", "wrong");
+        if (val === item.ans) {
+          fb.classList.add("correct");
+          fb.textContent = "Sahi Jawab! " + item.exp;
+        } else {
+          fb.classList.add("wrong");
+          fb.textContent = "Galat Jawab. " + item.exp;
+        }
+        updateQuizScoreLabel();
+      };
+
+      function updateQuizScoreLabel() {
+        let score = 0;
+        QUIZ_DATA.forEach(function(item, idx) {
+          const chosen = document.querySelector('input[name="p10x_q_' + idx + '"]:checked');
+          if (chosen && Number(chosen.value) === item.ans) score++;
+        });
+        const lbl = document.getElementById("p10xQuizScoreText");
+        if (lbl) lbl.textContent = "Score: " + score + " / " + QUIZ_DATA.length;
+        return score;
+      }
+
+      window.p10xSubmitQuizArena = function() {
+        QUIZ_DATA.forEach(function(_, idx) {
+          p10xCheckSingleQ(idx);
+        });
+        const score = updateQuizScoreLabel();
+        if (score >= 3 && !state.quizBonusClaimed) {
+          state.quizBonusClaimed = true;
+          saveAndRender();
+          alert("Quiz Arena complete (" + score + "/5)! +50 XP aapke progress mein add ho gaya.");
+        } else if (state.quizBonusClaimed) {
+          alert("Score: " + score + "/5. +50 XP bonus pehle hi claim ho chuka hai.");
+        } else {
+          alert("Score: " + score + "/5. Kam se kam 3 sahi jawab par +50 XP bonus unlock hoga.");
+        }
+      };
+
+      renderQuiz();
+      saveAndRender();
+    })();
+  </script>
+</div>
