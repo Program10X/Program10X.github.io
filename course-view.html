@@ -26,7 +26,7 @@
     };
   </script>
   <style>
-    /* CSS Custom Properties for Academic Textbook Theme (Light & Dark Modes) */
+    /* CSS Custom Properties for Academic Textbook Theme (Light & Dark Modes) + Gemini Signature Gradient */
     :root {
       --bg-page: #f8fafc;
       --bg-surface: #ffffff;
@@ -55,6 +55,8 @@
       --ai-lens-border: #7c3aed;
       --ai-lens-badge-bg: rgba(124, 58, 237, 0.14);
       --ai-lens-badge-text: #5b21b6;
+      --gemini-grad: linear-gradient(135deg, #4285f4 0%, #9b72cb 52%, #d96570 100%);
+      --gemini-glow: 0 8px 28px rgba(66, 133, 244, 0.16), 0 4px 16px rgba(155, 114, 203, 0.14);
     }
 
     [data-theme="dark"] {
@@ -85,6 +87,8 @@
       --ai-lens-border: #a78bfa;
       --ai-lens-badge-bg: rgba(167, 139, 250, 0.2);
       --ai-lens-badge-text: #ddd6fe;
+      --gemini-grad: linear-gradient(135deg, #4285f4 0%, #9b72cb 52%, #d96570 100%);
+      --gemini-glow: 0 10px 32px rgba(66, 133, 244, 0.24), 0 6px 20px rgba(217, 101, 112, 0.16);
     }
 
     html {
@@ -97,6 +101,31 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
+    }
+
+    .gemini-gradient-text {
+      background: var(--gemini-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gemini-sparkle {
+      background: var(--gemini-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .gemini-pill-search {
+      border-radius: 999px !important;
+      box-shadow: 0 0 0 1px rgba(66, 133, 244, 0.25), 0 4px 18px rgba(155, 114, 203, 0.12);
+    }
+
+    .gemini-pill-search:focus {
+      box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.55), 0 6px 24px rgba(155, 114, 203, 0.24);
+      border-color: #9b72cb !important;
     }
 
     .academic-prose {
@@ -119,7 +148,8 @@
     }
 
     .study-card:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(155, 114, 203, 0.55);
+      box-shadow: var(--gemini-glow);
     }
 
     .card-header-btn {
@@ -180,123 +210,6 @@
     code.inline-code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.86em;
-      padding: 0.12rem 0.38rem;
-      border-radius: 0.35rem;
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      color: var(--accent-primary);
-    }
-
-    .comparison-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.9rem;
-    }
-
-    .comparison-table th {
-      background-color: var(--bg-subtle);
-      color: var(--text-primary);
-      font-weight: 700;
-      padding: 0.75rem 0.9rem;
-      border-bottom: 1px solid var(--border-strong);
-    }
-
-    .comparison-table td {
-      padding: 0.75rem 0.9rem;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      vertical-align: top;
-      line-height: 1.6;
-    }
-
-    /* Visually distinct, theme-compatible callout for Modern AI & Programming Lens */
-    .ai-lens-box {
-      background: var(--ai-lens-bg);
-      border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--ai-lens-border);
-      border-radius: 0.75rem;
-      padding: 0.95rem 1.15rem;
-      margin-top: 1.15rem;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: var(--text-primary);
-    }
-
-    .ai-lens-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .ai-lens-title {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--text-primary);
-    }
-
-    .ai-lens-pill {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 0.15rem 0.55rem;
-      border-radius: 9999px;
-      background-color: var(--ai-lens-badge-bg);
-      color: var(--ai-lens-badge-text);
-    }
-
-    .ai-lens-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 0.45rem;
-      color: var(--text-secondary);
-    }
-
-    .ai-lens-list strong {
-      color: var(--text-primary);
-    }
-
-    /* Quick Hardware Check 1-Click Reveal Box */
-    .hw-check-box {
-      background-color: var(--bg-callout);
-      border: 1px dashed var(--accent-primary);
-      border-radius: 0.75rem;
-      padding: 0.95rem 1.1rem;
-      margin-top: 1.25rem;
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.92rem;
-    }
-
-    .hw-check-btn {
-      background-color: var(--accent-primary);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.38rem 0.75rem;
-      border-radius: 0.5rem;
-      cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.15s ease;
-    }
-
-    .hw-check-btn:hover {
-      opacity: 0.92;
-    }
-
-    .hw-check-answer {
-      background-color: var(--bg-accent-soft);
-      border-left: 3px solid var(--accent-primary);
-      border-radius: 0.5rem;
-      padding: 0.7rem 0.85rem;
-      margin-top: 0.65rem;
-      color: var(--text-primary);
-      line-height: 1.55;
     }
 
     mark.search-hit {
@@ -305,6 +218,262 @@
       padding: 0.05em 0.2em;
       border-radius: 0.25rem;
       font-weight: 600;
+    }
+
+    /* Sleek Minimal Hover Pill Bar (✦ Explain | 🔊 Listen) */
+    .gemini-hover-pill-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.4rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(155, 114, 203, 0.35);
+      box-shadow: 0 4px 14px rgba(66, 133, 244, 0.14);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.72rem;
+      opacity: 0.78;
+      transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .study-card:hover .gemini-hover-pill-bar,
+    .gemini-para-wrap:hover .gemini-hover-pill-bar,
+    .gemini-hover-pill-bar:focus-within {
+      opacity: 1;
+    }
+
+    .gemini-card-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .gemini-para-wrap {
+      position: relative;
+      border-radius: 0.65rem;
+      transition: background-color 0.18s ease;
+    }
+
+    .gemini-para-hover-dock {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.25rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .gemini-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease, border-color 0.18s ease;
+    }
+
+    .gemini-pill-btn:hover {
+      background: linear-gradient(135deg, rgba(66, 133, 244, 0.16), rgba(155, 114, 203, 0.18), rgba(217, 101, 112, 0.16));
+      border-color: rgba(155, 114, 203, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .gemini-pill-btn.is-active {
+      background: var(--gemini-grad);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(155, 114, 203, 0.55);
+    }
+
+    .smart-speed-select,
+    .smart-lang-select {
+      padding: 0.28rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .smart-speed-select:focus,
+    .smart-lang-select:focus {
+      border-color: #9b72cb;
+    }
+
+    /* Gemini Signature Gradient Live Reading Highlight */
+    .smart-spoken-highlight {
+      background: linear-gradient(135deg, rgba(66, 133, 244, 0.16), rgba(155, 114, 203, 0.16), rgba(217, 101, 112, 0.14));
+      color: var(--text-primary) !important;
+      border: 1.5px solid #9b72cb !important;
+      border-radius: 0.65rem;
+      padding: 0.25rem 0.55rem;
+      box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.28), 0 0 20px rgba(155, 114, 203, 0.35);
+      transition: background 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    /* Subtle Click-to-Read affordance on main content readable elements */
+    #main-content-wrapper :is(p, li, h3, h4, td) {
+      cursor: pointer;
+      border-radius: 0.5rem;
+      transition: background-color 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    #main-content-wrapper :is(p, li, h3, h4, td):hover {
+      background-color: rgba(66, 133, 244, 0.06);
+      box-shadow: inset 0 0 0 1px rgba(155, 114, 203, 0.28);
+    }
+
+    /* Active Gemini gradient glow border when currently being read */
+    #main-content-wrapper :is(p, li, h3, h4, td).click-to-read-active {
+      background: linear-gradient(135deg, rgba(66, 133, 244, 0.14), rgba(155, 114, 203, 0.14), rgba(217, 101, 112, 0.12));
+      box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.38), 0 0 22px rgba(155, 114, 203, 0.42), 0 0 28px rgba(217, 101, 112, 0.22);
+      border-radius: 0.65rem;
+    }
+
+    /* Smooth Slide-Down "✦ Explain Simply" Response Card */
+    .gemini-explain-slide {
+      margin-top: 0.65rem;
+      margin-bottom: 0.85rem;
+      padding: 0.9rem 1.05rem;
+      border-radius: 0.85rem;
+      background: linear-gradient(135deg, rgba(66, 133, 244, 0.08), rgba(155, 114, 203, 0.09), rgba(217, 101, 112, 0.08));
+      border: 1px solid rgba(155, 114, 203, 0.35);
+      border-left: 4px solid transparent;
+      border-image: linear-gradient(180deg, #4285f4, #9b72cb, #d96570) 1;
+      border-image-slice: 1 1 1 100%;
+      box-shadow: var(--gemini-glow);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(-8px) scaleY(0.97);
+      transform-origin: top;
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+
+    .gemini-explain-slide.is-open {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+    }
+
+    .gemini-explain-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    /* Gemini Live Floating Voice Orb & Waveform Bar (Bottom Right/Center) */
+    .gemini-live-orb-dock {
+      position: fixed;
+      bottom: 1.15rem;
+      right: 1.15rem;
+      z-index: 65;
+      width: min(26.5rem, calc(100vw - 1.5rem));
+      padding: 0.9rem 1.05rem;
+      border-radius: 1.35rem;
+      background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(155, 114, 203, 0.45);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.42), 0 0 24px rgba(66, 133, 244, 0.25), 0 0 18px rgba(217, 101, 112, 0.18);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .gemini-voice-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--gemini-grad);
+      box-shadow: 0 0 14px rgba(66, 133, 244, 0.55), 0 0 20px rgba(155, 114, 203, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gemini-voice-orb.is-pulsing {
+      animation: geminiOrbPulse 1.5s infinite ease-in-out;
+    }
+
+    @keyframes geminiOrbPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 12px rgba(66, 133, 244, 0.6), 0 0 22px rgba(155, 114, 203, 0.5);
+      }
+      50% {
+        transform: scale(1.13);
+        box-shadow: 0 0 20px rgba(155, 114, 203, 0.85), 0 0 28px rgba(217, 101, 112, 0.65);
+      }
+    }
+
+    .smart-equalizer {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 16px;
+      padding: 0 2px;
+    }
+
+    .smart-equalizer span {
+      display: inline-block;
+      width: 3px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--gemini-grad);
+      transition: height 0.15s ease;
+    }
+
+    .smart-equalizer.is-playing span {
+      animation: smartEqBounce 0.75s infinite ease-in-out;
+    }
+
+    .smart-equalizer.is-playing span:nth-child(2) { animation-delay: 0.12s; }
+    .smart-equalizer.is-playing span:nth-child(3) { animation-delay: 0.24s; }
+    .smart-equalizer.is-playing span:nth-child(4) { animation-delay: 0.36s; }
+
+    @keyframes smartEqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+
+    .smart-toast-banner {
+      position: fixed;
+      bottom: 1rem;
+      left: 1rem;
+      z-index: 60;
+      max-width: 24rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(155, 114, 203, 0.5);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: var(--gemini-glow);
     }
 
     /* Custom Scrollbar for Sidebar & Tables */
@@ -322,7 +491,7 @@
 
     /* Print / Save PDF Styling */
     @media print {
-      .no-print, #sidebar-drawer, #mobile-backdrop, .top-toolbar {
+      .no-print, #sidebar-drawer, #mobile-backdrop, .top-toolbar, .gemini-live-orb-dock, .smart-toast-banner {
         display: none !important;
       }
       #main-content-wrapper {
@@ -348,79 +517,97 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Sticky Navigation & Utility Toolbar -->
-  <header class="top-toolbar sticky top-0 z-30 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent); border-color: var(--border-subtle);">
-    <div class="max-w-full mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- Left: Mobile Sidebar Toggle + E-Book Title Badge -->
-      <div class="flex items-center gap-2.5 min-w-0">
+  <!-- Top Sticky Navigation & Compact Single-Line Gemini Toolbar -->
+  <header class="top-toolbar sticky top-0 z-30 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent); border-color: var(--border-subtle);">
+    <div class="max-w-full mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2 overflow-x-auto">
+      <!-- Left: Mobile Sidebar Toggle + Gemini-Accented Title -->
+      <div class="flex items-center gap-2 min-w-0 shrink-0">
         <button id="mobile-menu-btn" type="button" aria-label="Toggle Table of Contents"
-          class="lg:hidden p-2.5 rounded-lg border font-medium text-sm transition"
+          class="lg:hidden p-2 rounded-full border font-medium text-xs transition shrink-0"
           style="border-color: var(--border-strong); background-color: var(--bg-subtle); color: var(--text-primary);">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 text-xs font-semibold rounded-md tracking-wide uppercase"
-              style="background-color: var(--accent-badge-bg); color: var(--accent-badge-text);">
-              Module - I (pp. 8–50)
+          <div class="flex items-center gap-1.5">
+            <span class="gemini-sparkle text-xs">✦</span>
+            <span class="text-[11px] font-bold tracking-wide uppercase gemini-gradient-text">
+              Module - I
             </span>
-            <span class="hidden sm:inline text-xs font-medium" style="color: var(--text-muted);">
-              Interactive Digital E-Book
+            <span class="hidden xl:inline text-[11px] font-medium" style="color: var(--text-muted);">
+              • C Fundamentals
             </span>
           </div>
-          <h1 class="text-sm sm:text-base font-bold truncate" style="color: var(--text-primary);">
-            Programming in C — Module - I: Introduction to Computer Fundamentals
+          <h1 class="text-xs sm:text-sm font-bold truncate max-w-[11rem] sm:max-w-[16rem] md:max-w-[20rem]" style="color: var(--text-primary);">
+            Programming in C — Module - I
           </h1>
         </div>
       </div>
 
-      <!-- Center: Live Search Bar -->
-      <div class="relative flex-1 max-w-md order-3 sm:order-2 w-full sm:w-auto mt-1 sm:mt-0">
-        <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none" style="color: var(--text-muted);">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
-          </svg>
-        </span>
-        <input id="live-search-input" type="search" placeholder="Search topics, hardware, OS, Linux, C..."
+      <!-- Center: Gemini Pill Search Bar -->
+      <div class="relative flex-1 max-w-sm min-w-[140px]">
+        <span class="gemini-sparkle text-xs absolute inset-y-0 left-3 flex items-center pointer-events-none">✦</span>
+        <input id="live-search-input" type="search" placeholder="Search topics, OS, Linux, C..."
           aria-label="Live Search across Module I"
-          class="w-full pl-9 pr-16 py-2 text-sm rounded-lg border outline-none transition"
+          class="gemini-pill-search w-full pl-8 pr-12 py-1.5 text-xs rounded-full border outline-none transition"
           style="background-color: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-primary);">
         <button id="clear-search-btn" type="button" title="Clear search"
-          class="hidden absolute inset-y-0 right-2 my-auto px-2 py-0.5 text-xs font-semibold rounded-md"
+          class="hidden absolute inset-y-0 right-2 my-auto px-2 py-0.5 text-[11px] font-semibold rounded-full"
           style="background-color: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border-subtle);">
-          Clear
+          ✕
         </button>
       </div>
 
-      <!-- Right: Action Controls (Expand/Collapse All, Theme Toggle, Print/Save PDF) -->
-      <div class="flex items-center gap-1.5 sm:gap-2 order-2 sm:order-3">
-        <button id="toggle-all-cards-btn" type="button" data-state="expanded"
-          class="px-3 py-2 text-xs font-semibold rounded-lg border transition flex items-center gap-1.5 cursor-pointer"
+      <!-- Right: Compact Single-Line Controls (Translator, Collapse/Expand All, Theme Toggle, Print/PDF) -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <select id="global-lang-select" aria-label="Instant Translator Language" title="Instant Translator"
+          class="smart-lang-select">
+          <option value="hinglish">🌐 Hinglish</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="en">English</option>
+          <option value="mr">Marathi</option>
+          <option value="bn">Bengali</option>
+          <option value="ta">Tamil</option>
+          <option value="te">Telugu</option>
+          <option value="gu">Gujarati</option>
+          <option value="pa">Punjabi</option>
+          <option value="ur">Urdu</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+        </select>
+
+        <button id="restore-original-btn" type="button" title="Restore Original Hinglish"
+          class="px-2.5 py-1.5 text-xs font-semibold rounded-full border transition cursor-pointer shrink-0"
           style="background-color: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-primary);">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
-          </svg>
-          <span id="toggle-all-label" class="hidden md:inline">Collapse All</span>
+          ↩
+        </button>
+
+        <button id="toggle-all-cards-btn" type="button" data-state="expanded"
+          class="px-2.5 py-1.5 text-xs font-semibold rounded-full border transition flex items-center gap-1 cursor-pointer shrink-0"
+          style="background-color: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-primary);">
+          <span id="toggle-all-label">Collapse All</span>
         </button>
 
         <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark or Light Mode"
-          class="p-2 sm:px-3 sm:py-2 text-xs font-semibold rounded-lg border transition flex items-center gap-1.5 cursor-pointer"
+          class="px-2.5 py-1.5 text-xs font-semibold rounded-full border transition flex items-center gap-1 cursor-pointer shrink-0"
           style="background-color: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-primary);">
           <span id="theme-icon">🌙</span>
-          <span id="theme-label" class="hidden md:inline">Dark</span>
+          <span id="theme-label" class="hidden sm:inline">Dark</span>
         </button>
 
         <button id="print-pdf-btn" type="button"
-          class="px-3 py-2 text-xs font-semibold rounded-lg text-white transition flex items-center gap-1.5 cursor-pointer"
-          style="background-color: var(--accent-primary);">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-          </svg>
-          <span class="hidden sm:inline">Print / PDF</span>
+          class="px-3 py-1.5 text-xs font-semibold rounded-full text-white transition flex items-center gap-1 cursor-pointer shrink-0"
+          style="background: var(--gemini-grad);">
+          <span>Print / PDF</span>
         </button>
       </div>
+    </div>
+
+    <div id="translation-status-badge" class="hidden px-5 py-1 text-[11px] font-semibold border-t flex items-center justify-between"
+      style="background-color: var(--bg-accent-soft); border-color: var(--border-subtle); color: var(--text-primary);">
+      <span id="translation-status-text"></span>
     </div>
 
     <!-- Search Status Bar (visible only during active search) -->
@@ -3056,6 +3243,942 @@
       syncToggleAllButtonState();
       window.print();
     });
+
+    // -------------------------------------------------------------------------
+    // 7. Smart All-Language Translator + Sweet AI Voice Reader + Explain Mode
+    // -------------------------------------------------------------------------
+    // 7. Gemini Live Floating Voice Orb + Instant Translator + Explain Simply
+    // -------------------------------------------------------------------------
+    (function initGeminiLiveReaderAndTranslator() {
+      const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+      const langSelect = document.getElementById('global-lang-select');
+      const restoreBtn = document.getElementById('restore-original-btn');
+      const statusBadge = document.getElementById('translation-status-badge');
+      const statusTextEl = document.getElementById('translation-status-text');
+      const toggleAllBtn = document.getElementById('toggle-all-cards-btn');
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const printBtn = document.getElementById('print-pdf-btn');
+
+      const LANG_TO_LOCALE = {
+        hinglish: 'hi-IN',
+        hi: 'hi-IN',
+        en: 'en-US',
+        mr: 'mr-IN',
+        bn: 'bn-IN',
+        ta: 'ta-IN',
+        te: 'te-IN',
+        gu: 'gu-IN',
+        pa: 'pa-IN',
+        ur: 'ur-PK',
+        es: 'es-ES',
+        fr: 'fr-FR',
+        de: 'de-DE'
+      };
+
+      const TECH_GLOSSARY_FALLBACK = {
+        'operating system': { hi: 'ऑपरेटिंग सिस्टम', mr: 'ऑपरेटिंग सिस्टम', bn: 'অপারেটিং সিস্টেম', ta: 'இயக்க முறைமை', te: 'ఆపరేటింగ్ సిస్టమ్', gu: 'ઓપરેટિંગ સિસ્ટમ', pa: 'ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ', ur: 'آپریٹنگ سسٹم', es: 'sistema operativo', fr: 'système d’exploitation', de: 'Betriebssystem' },
+        'hardware': { hi: 'हार्डवेयर', mr: 'हार्डवेअर', bn: 'হার্ডওয়্যার', ta: 'வன்பொருள்', te: 'హార్డ్‌వేర్', gu: 'હાર્ડવેર', pa: 'ਹਾਰਡਵੇਅਰ', ur: 'ہارڈ ویئر', es: 'hardware', fr: 'matériel', de: 'Hardware' },
+        'software': { hi: 'सॉफ्टवेयर', mr: 'सॉफ्टवेअर', bn: 'সফটওয়্যার', ta: 'மென்பொருள்', te: 'సాఫ్ట్‌వేర్', gu: 'સોફ્ટવેર', pa: 'ਸਾਫਟਵੇਅਰ', ur: 'سافٹ ویئر', es: 'software', fr: 'logiciel', de: 'Software' },
+        'compiler': { hi: 'कंपाइलर', mr: 'कंपाइलर', bn: 'কম্পাইলার', ta: 'கம்பைலர்', te: 'కంపైలర్', gu: 'કમ્પાઈલર', pa: 'ਕੰਪਾਈਲਰ', ur: 'کمپائلر', es: 'compilador', fr: 'compilateur', de: 'Compiler' },
+        'interpreter': { hi: 'इंटरप्रेटर', mr: 'इंटरप्रेटर', bn: 'ইন্টারপ্রেটার', ta: 'இன்டர்ப்ரெட்டர்', te: 'ఇంటర్‌ప్రెటర్', gu: 'ઈન્ટરપ્રીટર', pa: 'ਇੰਟਰਪ੍ਰੇਟਰ', ur: 'انٹرپریٹر', es: 'intérprete', fr: 'interpréteur', de: 'Interpreter' },
+        'memory': { hi: 'मेमोरी', mr: 'मेमरी', bn: 'মেমরি', ta: 'நினைவகம்', te: 'మెమరీ', gu: 'મેમરી', pa: 'ਮੈਮੋਰੀ', ur: 'میموری', es: 'memoria', fr: 'mémoire', de: 'Speicher' },
+        'process': { hi: 'प्रोसेस', mr: 'प्रक्रिया', bn: 'প্রসেস', ta: 'செயல்முறை', te: 'ప్రాసెస్', gu: 'પ્રક્રિયા', pa: 'ਪ੍ਰਕਿਰਿਆ', ur: 'پروسس', es: 'proceso', fr: 'processus', de: 'Prozess' }
+      };
+
+      const translationCache = new Map();
+      let activeSpeakingEl = null;
+      let activeTriggerBtn = null;
+      let speechQueue = [];
+      let isQueueActive = false;
+      let currentTopicLabel = 'Gemini Live Voice Reader';
+      let currentPitch = 1.05;
+      let currentRate = 0.95;
+
+      // Create Gemini Live Floating Voice Orb & Waveform Bar (Bottom Right/Center)
+      const orbDock = document.createElement('div');
+      orbDock.id = 'gemini-live-voice-orb';
+      orbDock.className = 'gemini-live-orb-dock hidden no-print';
+      orbDock.innerHTML = `
+        <div class="flex items-center justify-between gap-2.5 mb-2.5">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <div id="gemini-orb-avatar" class="gemini-voice-orb" aria-hidden="true">✦</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider gemini-gradient-text">Gemini Live Voice</span>
+                <div id="smart-eq-bars" class="smart-equalizer" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div id="smart-mp-topic" class="text-xs font-bold truncate mt-0.5" style="color: var(--text-primary);">Listening / Ready</div>
+            </div>
+          </div>
+          <button id="smart-mp-close" type="button" class="gemini-pill-btn" title="Close Voice Orb">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mb-2.5 text-[11px]">
+          <label class="flex flex-col gap-0.5 font-semibold" style="color: var(--text-muted);">
+            Language
+            <select id="smart-mp-lang" class="smart-lang-select w-full">
+              <option value="hinglish">Hinglish (Original)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="en">English</option>
+              <option value="mr">Marathi (मराठी)</option>
+              <option value="bn">Bengali (বাংলা)</option>
+              <option value="ta">Tamil (தமிழ்)</option>
+              <option value="te">Telugu (తెలుగు)</option>
+              <option value="gu">Gujarati (ગુજરાતી)</option>
+              <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+              <option value="ur">Urdu (اردو)</option>
+              <option value="es">Spanish (Español)</option>
+              <option value="fr">French (Français)</option>
+              <option value="de">German (Deutsch)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-0.5 font-semibold" style="color: var(--text-muted);">
+            Speed
+            <select id="smart-mp-speed" class="smart-speed-select w-full">
+              <option value="0.8">0.8x</option>
+              <option value="0.95" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-0.5 font-semibold col-span-2" style="color: var(--text-muted);">
+            Voice
+            <select id="smart-mp-voice" class="smart-lang-select w-full" aria-label="Select Speech Voice">
+              <option value="auto">Auto Smart Voice</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button id="smart-mp-playpause" type="button" class="gemini-pill-btn flex-1 justify-center border" style="border-color: var(--border-strong);">⏸ Pause</button>
+          <button id="smart-mp-stop" type="button" class="gemini-pill-btn flex-1 justify-center border" style="border-color: var(--border-strong);">⏹ Stop</button>
+        </div>
+      `;
+      document.body.appendChild(orbDock);
+
+      const mpTopicEl = document.getElementById('smart-mp-topic');
+      const mpEqEl = document.getElementById('smart-eq-bars');
+      const orbAvatarEl = document.getElementById('gemini-orb-avatar');
+      const mpLangSelect = document.getElementById('smart-mp-lang');
+      const mpSpeedSelect = document.getElementById('smart-mp-speed');
+      const mpVoiceSelect = document.getElementById('smart-mp-voice');
+      const mpPlayPauseBtn = document.getElementById('smart-mp-playpause');
+      const mpStopBtn = document.getElementById('smart-mp-stop');
+      const mpCloseBtn = document.getElementById('smart-mp-close');
+      const VOICE_STORAGE_KEY = 'mod1_gemini_selected_voice';
+      let selectedVoiceURI = localStorage.getItem(VOICE_STORAGE_KEY) || 'auto';
+
+      function populateVoiceDropdown() {
+        if (!synth || !mpVoiceSelect) return;
+        const voices = synth.getVoices() || [];
+        const previousVal = selectedVoiceURI || 'auto';
+
+        mpVoiceSelect.innerHTML = '';
+        const autoOpt = document.createElement('option');
+        autoOpt.value = 'auto';
+        autoOpt.textContent = 'Auto Smart Voice';
+        mpVoiceSelect.appendChild(autoOpt);
+
+        const preferredLangPrefixes = ['hi', 'en'];
+        const sortedVoices = voices.slice().sort((a, b) => {
+          const aLang = (a.lang || '').toLowerCase();
+          const bLang = (b.lang || '').toLowerCase();
+          const aPref = preferredLangPrefixes.some((p) => aLang.startsWith(p)) ? 0 : 1;
+          const bPref = preferredLangPrefixes.some((p) => bLang.startsWith(p)) ? 0 : 1;
+          if (aPref !== bPref) return aPref - bPref;
+          return (a.name || '').localeCompare(b.name || '');
+        });
+
+        sortedVoices.forEach((v) => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI || v.name;
+          const langTag = v.lang ? ` (${v.lang})` : '';
+          opt.textContent = `${v.name}${langTag}`;
+          mpVoiceSelect.appendChild(opt);
+        });
+
+        const hasSaved = Array.from(mpVoiceSelect.options).some((o) => o.value === previousVal);
+        mpVoiceSelect.value = hasSaved ? previousVal : 'auto';
+        selectedVoiceURI = mpVoiceSelect.value;
+      }
+
+      if (synth) {
+        populateVoiceDropdown();
+        if (typeof synth.addEventListener === 'function') {
+          synth.addEventListener('voiceschanged', populateVoiceDropdown);
+        }
+        synth.onvoiceschanged = populateVoiceDropdown;
+      }
+
+      function cleanTextForSpeech(rawText) {
+        if (!rawText) return '';
+        let cleaned = String(rawText)
+          .replace(/<[^>]*>/g, ' ')
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2726}\u{2727}\u{25B8}\u{25BE}✦🚀🔊▾⏸▶⏹↩🌐]/gu, ' ')
+          .replace(/[*#~`^_\\|<>[\]{}]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return cleaned;
+      }
+
+      function detectTextLocale(text, dropdownLang) {
+        if (dropdownLang && dropdownLang !== 'hinglish') {
+          return LANG_TO_LOCALE[dropdownLang] || 'en-IN';
+        }
+        if (/[\u0900-\u097F]/.test(text || '')) {
+          return 'hi-IN';
+        }
+        return 'en-IN';
+      }
+
+      function clearActiveSpeechHighlight() {
+        document.querySelectorAll('.smart-spoken-highlight, .click-to-read-active').forEach((el) => {
+          el.classList.remove('smart-spoken-highlight', 'click-to-read-active');
+        });
+        if (activeTriggerBtn) {
+          activeTriggerBtn.classList.remove('is-active');
+        }
+        activeSpeakingEl = null;
+        activeTriggerBtn = null;
+      }
+
+      function stopAllSpeech() {
+        isQueueActive = false;
+        speechQueue = [];
+        if (synth) {
+          try {
+            synth.cancel();
+          } catch (_) {}
+        }
+        clearActiveSpeechHighlight();
+        syncVoiceVisualState();
+      }
+
+      function showSmartToast(message) {
+        if (!message) return;
+        let toast = document.getElementById('smart-status-toast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'smart-status-toast';
+          toast.className = 'smart-toast-banner no-print';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.style.display = 'block';
+        clearTimeout(toast._hideTimer);
+        toast._hideTimer = setTimeout(() => {
+          toast.style.display = 'none';
+        }, 2600);
+      }
+
+      function syncVoiceVisualState() {
+        const isPaused = Boolean(synth && synth.paused);
+        const isSpeaking = Boolean(isQueueActive || (synth && synth.speaking));
+
+        if (mpPlayPauseBtn) {
+          mpPlayPauseBtn.textContent = isPaused ? '▶ Resume' : '⏸ Pause';
+        }
+        if (orbAvatarEl) {
+          orbAvatarEl.classList.toggle('is-pulsing', isSpeaking && !isPaused);
+        }
+        if (mpEqEl) {
+          mpEqEl.classList.toggle('is-playing', isSpeaking && !isPaused);
+        }
+        if (!isSpeaking && mpTopicEl) {
+          mpTopicEl.textContent = 'Ready to listen';
+        }
+      }
+
+      function pickSweetNaturalVoice(locale, sampleText) {
+        if (!synth) return null;
+        const voices = synth.getVoices() || [];
+        if (!voices.length) return null;
+
+        if (selectedVoiceURI && selectedVoiceURI !== 'auto') {
+          const explicitVoice = voices.find((v) => (v.voiceURI || v.name) === selectedVoiceURI);
+          if (explicitVoice) return explicitVoice;
+        }
+
+        const resolvedLocale = detectTextLocale(sampleText || '', langSelect ? langSelect.value : 'hinglish') || locale || 'en-IN';
+        const baseLang = resolvedLocale.split('-')[0].toLowerCase();
+        const preferredKeywords = ['natural', 'neural', 'google', 'samantha', 'zira', 'aria', 'veena', 'lekha', 'heera', 'female', 'online'];
+
+        const exactLocaleMatches = voices.filter((v) => v.lang && v.lang.toLowerCase() === resolvedLocale.toLowerCase());
+        const langMatches = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(baseLang));
+        const englishFallback = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+        const pool = exactLocaleMatches.length
+          ? exactLocaleMatches
+          : (langMatches.length ? langMatches : (englishFallback.length ? englishFallback : voices));
+
+        let bestVoice = pool[0];
+        let bestScore = -1;
+
+        pool.forEach((voice) => {
+          const nameLower = (voice.name || '').toLowerCase();
+          let score = 0;
+          if (voice.lang && voice.lang.toLowerCase() === resolvedLocale.toLowerCase()) score += 5;
+          if (voice.lang && voice.lang.toLowerCase() === 'en-in') score += 3;
+          if (!voice.localService) score += 3;
+          preferredKeywords.forEach((kw) => {
+            if (nameLower.includes(kw)) score += 2;
+          });
+          if (score > bestScore) {
+            bestScore = score;
+            bestVoice = voice;
+          }
+        });
+
+        return bestVoice;
+      }
+
+      function getCurrentSpeechLocale() {
+        const selectedLang = langSelect ? langSelect.value : 'hinglish';
+        return LANG_TO_LOCALE[selectedLang] || 'en-IN';
+      }
+
+      function splitTextIntoChunks(text, maxLen) {
+        const clean = cleanTextForSpeech(text);
+        if (!clean) return [];
+        const sentences = clean.match(/[^.!?।]+[.!?।]*\s*/g) || [clean];
+        const chunks = [];
+        let buf = '';
+        sentences.forEach((s) => {
+          if ((buf + s).length <= maxLen) {
+            buf += s;
+          } else {
+            if (buf.trim()) chunks.push(buf.trim());
+            buf = s;
+          }
+        });
+        if (buf.trim()) chunks.push(buf.trim());
+        return chunks;
+      }
+
+      function speakQueueNext() {
+        if (!isQueueActive || !synth) {
+          syncVoiceVisualState();
+          return;
+        }
+        if (!speechQueue.length) {
+          clearActiveSpeechHighlight();
+          isQueueActive = false;
+          syncVoiceVisualState();
+          return;
+        }
+
+        const item = speechQueue.shift();
+        const cleanedChunk = cleanTextForSpeech(item.text);
+        if (!cleanedChunk) {
+          if (isQueueActive) speakQueueNext();
+          return;
+        }
+
+        const locale = detectTextLocale(cleanedChunk, langSelect ? langSelect.value : 'hinglish') || item.locale || getCurrentSpeechLocale();
+
+        document.querySelectorAll('.smart-spoken-highlight').forEach((el) => {
+          el.classList.remove('smart-spoken-highlight');
+        });
+        if (item.highlightEl && typeof item.highlightEl.classList === 'object') {
+          item.highlightEl.classList.add('smart-spoken-highlight');
+          activeSpeakingEl = item.highlightEl;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(cleanedChunk);
+        const voice = pickSweetNaturalVoice(locale, cleanedChunk);
+        if (voice) utterance.voice = voice;
+        utterance.lang = (voice && voice.lang) ? voice.lang : locale;
+        utterance.rate = currentRate;
+        utterance.pitch = currentPitch;
+        utterance.volume = 1;
+
+        utterance.onstart = () => syncVoiceVisualState();
+        utterance.onpause = () => syncVoiceVisualState();
+        utterance.onresume = () => syncVoiceVisualState();
+        utterance.onend = () => {
+          if (isQueueActive) {
+            speakQueueNext();
+          } else {
+            syncVoiceVisualState();
+          }
+        };
+        utterance.onerror = () => {
+          if (isQueueActive) {
+            speakQueueNext();
+          } else {
+            syncVoiceVisualState();
+          }
+        };
+
+        try {
+          if (synth.paused) synth.resume();
+          synth.speak(utterance);
+          syncVoiceVisualState();
+        } catch (_) {
+          if (isQueueActive) speakQueueNext();
+        }
+      }
+
+      function restartFromCurrentParagraph() {
+        if (!synth) return;
+        const currentEl = activeSpeakingEl;
+        const currentBtn = activeTriggerBtn;
+        const currentParaText = currentEl
+          ? cleanTextForSpeech(currentEl.getAttribute('data-orig-text') || currentEl.innerText || currentEl.textContent || '')
+          : '';
+        const remainingTexts = speechQueue.map((q) => cleanTextForSpeech(q.text)).filter(Boolean);
+        const combined = [currentParaText, ...remainingTexts].filter(Boolean).join(' ').trim();
+
+        if (combined) {
+          if (currentEl) {
+            startReadingElements([currentEl], currentBtn, getCurrentSpeechLocale(), currentTopicLabel);
+            if (remainingTexts.length) {
+              remainingTexts.forEach((t) => {
+                splitTextIntoChunks(t, 230).forEach((chunk) => {
+                  speechQueue.push({
+                    text: chunk,
+                    highlightEl: currentEl,
+                    locale: detectTextLocale(chunk, langSelect ? langSelect.value : 'hinglish')
+                  });
+                });
+              });
+            }
+          } else {
+            startReadingElements([{ innerText: combined }], currentBtn, getCurrentSpeechLocale(), currentTopicLabel);
+          }
+        }
+      }
+
+      if (mpVoiceSelect) {
+        mpVoiceSelect.addEventListener('change', (e) => {
+          selectedVoiceURI = e.target.value || 'auto';
+          try {
+            localStorage.setItem(VOICE_STORAGE_KEY, selectedVoiceURI);
+          } catch (_) {}
+          if (isQueueActive || (synth && synth.speaking)) {
+            restartFromCurrentParagraph();
+          }
+        });
+      }
+
+      function startReadingElements(elements, triggerBtn, customLocale, topicTitle) {
+        if (!synth) {
+          showSmartToast('Aapke browser mein Web Speech API voice support available nahi hai.');
+          return;
+        }
+
+        if (activeTriggerBtn === triggerBtn && isQueueActive) {
+          stopAllSpeech();
+          return;
+        }
+
+        stopAllSpeech();
+        if (topicTitle) currentTopicLabel = topicTitle;
+        if (mpTopicEl) mpTopicEl.textContent = currentTopicLabel;
+        orbDock.classList.remove('hidden');
+
+        const queue = [];
+
+        elements.forEach((el) => {
+          const rawText = (el.innerText || el.textContent || '').trim();
+          const cleaned = cleanTextForSpeech(rawText);
+          if (!cleaned) return;
+          const chunks = splitTextIntoChunks(cleaned, 230);
+          chunks.forEach((chunk) => {
+            const chunkLocale = customLocale || detectTextLocale(chunk, langSelect ? langSelect.value : 'hinglish');
+            queue.push({ text: chunk, highlightEl: el, locale: chunkLocale });
+          });
+        });
+
+        if (!queue.length) {
+          showSmartToast('Padhne ke liye koi text nahi mila.');
+          return;
+        }
+
+        if (triggerBtn) {
+          triggerBtn.classList.add('is-active');
+          activeTriggerBtn = triggerBtn;
+        }
+
+        speechQueue = queue;
+        isQueueActive = true;
+
+        populateVoiceDropdown();
+        if (synth.getVoices().length === 0) {
+          synth.addEventListener('voiceschanged', () => {
+            populateVoiceDropdown();
+            if (isQueueActive && !synth.speaking) speakQueueNext();
+          }, { once: true });
+        }
+        speakQueueNext();
+      }
+
+      function togglePauseResume() {
+        if (!synth) return;
+        if (synth.paused) {
+          synth.resume();
+        } else if (synth.speaking) {
+          synth.pause();
+        }
+        syncVoiceVisualState();
+      }
+
+      if (mpPlayPauseBtn) {
+        mpPlayPauseBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          togglePauseResume();
+        });
+      }
+
+      if (mpStopBtn) {
+        mpStopBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stopAllSpeech();
+        });
+      }
+
+      if (mpCloseBtn) {
+        mpCloseBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stopAllSpeech();
+          orbDock.classList.add('hidden');
+        });
+      }
+
+      function applySpeedSelection(val) {
+        const num = parseFloat(val) || 0.95;
+        currentRate = num;
+        if (mpSpeedSelect && mpSpeedSelect.value !== String(val)) {
+          mpSpeedSelect.value = String(val);
+        }
+        if (isQueueActive && synth && synth.speaking) {
+          const currentEl = activeSpeakingEl;
+          const currentBtn = activeTriggerBtn;
+          const remainingText = [
+            currentEl ? (currentEl.innerText || currentEl.textContent || '') : '',
+            ...speechQueue.map((q) => q.text)
+          ].join(' ').trim();
+          if (remainingText) {
+            startReadingElements([{ innerText: remainingText }], currentBtn, getCurrentSpeechLocale(), currentTopicLabel);
+          }
+        }
+      }
+
+      if (mpSpeedSelect) {
+        mpSpeedSelect.addEventListener('change', (e) => applySpeedSelection(e.target.value));
+      }
+
+      function applyGlossaryFallback(text, targetLang) {
+        let out = text;
+        Object.keys(TECH_GLOSSARY_FALLBACK).forEach((term) => {
+          const mapForTerm = TECH_GLOSSARY_FALLBACK[term];
+          if (mapForTerm && mapForTerm[targetLang]) {
+            const re = new RegExp(`\\b${term}\\b`, 'gi');
+            out = out.replace(re, mapForTerm[targetLang]);
+          }
+        });
+        return out;
+      }
+
+      async function fetchWithTimeout(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          return res;
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      }
+
+      async function translateSegmentText(text, targetLang) {
+        const clean = (text || '').trim();
+        if (!clean || targetLang === 'hinglish') return clean;
+
+        const cacheKey = `${targetLang}::${clean}`;
+        if (translationCache.has(cacheKey)) {
+          return translationCache.get(cacheKey);
+        }
+
+        const sourcePair = targetLang === 'en' ? 'hi|en' : `en|${targetLang}`;
+        const snippet = clean.slice(0, 480);
+
+        try {
+          const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(snippet)}&langpair=${encodeURIComponent(sourcePair)}`;
+          const resp = await fetchWithTimeout(mmUrl, 4200);
+          if (resp.ok) {
+            const data = await resp.json();
+            const translated = data && data.responseData && data.responseData.translatedText
+              ? data.responseData.translatedText
+              : null;
+            if (translated && !translated.toUpperCase().includes('MYMEMORY WARNING')) {
+              translationCache.set(cacheKey, translated);
+              return translated;
+            }
+          }
+        } catch (_) {}
+
+        try {
+          const ltRes = await fetchWithTimeout('https://libretranslate.de/translate', 3800);
+          if (ltRes && ltRes.ok) {
+            const ltData = await ltRes.json();
+            if (ltData && ltData.translatedText) {
+              translationCache.set(cacheKey, ltData.translatedText);
+              return ltData.translatedText;
+            }
+          }
+        } catch (_) {}
+
+        const localized = applyGlossaryFallback(clean, targetLang);
+        const prefixMap = {
+          hi: '[हिन्दी] ',
+          en: '[English] ',
+          mr: '[मराठी] ',
+          bn: '[বাংলা] ',
+          ta: '[தமிழ்] ',
+          te: '[తెలుగు] ',
+          gu: '[ગુજરાતી] ',
+          pa: '[ਪੰਜਾਬੀ] ',
+          ur: '[اردو] ',
+          es: '[ES] ',
+          fr: '[FR] ',
+          de: '[DE] '
+        };
+        const fallbackOut = (prefixMap[targetLang] || `[${targetLang.toUpperCase()}] `) + localized;
+        translationCache.set(cacheKey, fallbackOut);
+        return fallbackOut;
+      }
+
+      function getTranslatableTargets() {
+        const mainEl = document.getElementById('main-content-wrapper');
+        if (!mainEl) return [];
+        return Array.from(mainEl.querySelectorAll('.academic-prose p, .highlight-box, .gemini-explain-slide p'));
+      }
+
+      function captureOriginalTexts() {
+        getTranslatableTargets().forEach((el) => {
+          if (!el.hasAttribute('data-orig-html')) {
+            el.setAttribute('data-orig-html', el.innerHTML);
+            el.setAttribute('data-orig-text', (el.innerText || el.textContent || '').trim());
+          }
+        });
+      }
+
+      function restoreOriginalLanguage() {
+        getTranslatableTargets().forEach((el) => {
+          const origHtml = el.getAttribute('data-orig-html');
+          if (origHtml !== null) {
+            el.innerHTML = origHtml;
+          }
+        });
+        if (langSelect) langSelect.value = 'hinglish';
+        if (mpLangSelect) mpLangSelect.value = 'hinglish';
+        if (statusBadge) statusBadge.classList.add('hidden');
+        showSmartToast('Original Hinglish text restore ho gaya hai.');
+      }
+
+      async function applyLanguageTranslation(targetLang) {
+        captureOriginalTexts();
+        if (langSelect && langSelect.value !== targetLang) langSelect.value = targetLang;
+        if (mpLangSelect && mpLangSelect.value !== targetLang) mpLangSelect.value = targetLang;
+
+        if (!targetLang || targetLang === 'hinglish') {
+          restoreOriginalLanguage();
+          return;
+        }
+
+        const targets = getTranslatableTargets();
+        if (!targets.length) return;
+
+        if (statusBadge && statusTextEl) {
+          statusBadge.classList.remove('hidden');
+          statusTextEl.textContent = `✦ Translating to ${targetLang.toUpperCase()}...`;
+        }
+
+        const batchSize = 5;
+        for (let i = 0; i < targets.length; i += batchSize) {
+          const batch = targets.slice(i, i + batchSize);
+          await Promise.all(batch.map(async (el) => {
+            const origText = el.getAttribute('data-orig-text') || (el.innerText || el.textContent || '').trim();
+            if (!origText) return;
+            const translated = await translateSegmentText(origText, targetLang);
+            el.textContent = translated;
+          }));
+        }
+
+        if (statusBadge && statusTextEl) {
+          statusTextEl.textContent = `✦ Active Language: ${targetLang.toUpperCase()}`;
+        }
+        showSmartToast(`Translated to ${targetLang.toUpperCase()}`);
+      }
+
+      if (langSelect) {
+        langSelect.addEventListener('change', (e) => applyLanguageTranslation(e.target.value));
+      }
+      if (mpLangSelect) {
+        mpLangSelect.addEventListener('change', (e) => applyLanguageTranslation(e.target.value));
+      }
+
+      if (restoreBtn) {
+        restoreBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stopAllSpeech();
+          restoreOriginalLanguage();
+        });
+      }
+
+      // Ensure top-bar controls also have explicit click listeners
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          const currentlyExpanded = toggleAllBtn.getAttribute('data-state') === 'expanded';
+          document.querySelectorAll('.card-header-btn').forEach((btn) => {
+            setCardExpanded(btn, !currentlyExpanded);
+          });
+          syncToggleAllButtonState();
+        });
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(current === 'light' ? 'dark' : 'light');
+        });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          document.querySelectorAll('.card-header-btn').forEach((btn) => {
+            setCardExpanded(btn, true);
+          });
+          syncToggleAllButtonState();
+          window.print();
+        });
+      }
+
+      // Concise 2-3 line simple Hinglish explanation for "✦ Explain"
+      function buildGeminiExplanation(label, sourceText) {
+        const cleanLabel = (label || 'Is Topic').replace(/\s+/g, ' ').trim();
+        const snippet = (sourceText || '').replace(/\s+/g, ' ').trim().slice(0, 125);
+        const line1 = `Aasaan Hinglish mein "${cleanLabel}" ka mukhya kaam data, memory, aur hardware instructions ko fast aur structured tareeke se chalana hai.`;
+        const line2 = `Yeh system resources ko sahi waqt aur sahi order mein coordinate karta hai${snippet ? ` — jaise ${snippet}${snippet.length >= 125 ? '...' : ''}` : ''}.`;
+        const line3 = `Real-life example: Jaise ek smart traffic controller har lane ko green signal dekar jam rokta hai, waise hi yeh concept system ko smooth rakhta hai.`;
+        return `${line1} ${line2} ${line3}`;
+      }
+
+      async function openExplainSlideCard(containerEl, titleText, sampleText, triggerBtn) {
+        let slideCard = containerEl.querySelector(':scope > .gemini-explain-slide');
+        if (!slideCard) {
+          slideCard = document.createElement('div');
+          slideCard.className = 'gemini-explain-slide no-print';
+          containerEl.appendChild(slideCard);
+        }
+
+        const alreadyOpen = slideCard.classList.contains('is-open');
+        if (alreadyOpen) {
+          slideCard.classList.remove('is-open');
+          setTimeout(() => {
+            if (!slideCard.classList.contains('is-open')) slideCard.style.display = 'none';
+          }, 220);
+          return;
+        }
+
+        let summaryText = buildGeminiExplanation(titleText, sampleText);
+        const selectedLang = langSelect ? langSelect.value : 'hinglish';
+        if (selectedLang && selectedLang !== 'hinglish') {
+          summaryText = await translateSegmentText(summaryText, selectedLang);
+        }
+
+        slideCard.style.display = 'block';
+        slideCard.innerHTML = `
+          <div class="gemini-explain-head">
+            <span class="flex items-center gap-1.5">
+              <span class="gemini-sparkle">✦</span>
+              <span>Explain Simply — ${titleText}</span>
+            </span>
+            <div class="flex items-center gap-1.5 no-print">
+              <button type="button" class="gemini-pill-btn gemini-read-summary-btn">🔊 Read this summary</button>
+              <button type="button" class="gemini-pill-btn gemini-close-summary-btn">✕</button>
+            </div>
+          </div>
+          <p class="gemini-summary-text">${summaryText}</p>
+        `;
+
+        requestAnimationFrame(() => {
+          slideCard.classList.add('is-open');
+        });
+
+        const readSummaryBtn = slideCard.querySelector('.gemini-read-summary-btn');
+        const closeSummaryBtn = slideCard.querySelector('.gemini-close-summary-btn');
+        const summaryPara = slideCard.querySelector('.gemini-summary-text');
+
+        if (readSummaryBtn && summaryPara) {
+          readSummaryBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            startReadingElements([summaryPara], readSummaryBtn, getCurrentSpeechLocale(), `✦ Summary: ${titleText}`);
+          });
+        }
+
+        if (closeSummaryBtn) {
+          closeSummaryBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            slideCard.classList.remove('is-open');
+            setTimeout(() => {
+              if (!slideCard.classList.contains('is-open')) slideCard.style.display = 'none';
+            }, 220);
+          });
+        }
+
+        if (triggerBtn) triggerBtn.classList.remove('is-active');
+      }
+
+      // Attach Sleek Minimal Hover Pill Bars (✦ Explain | 🔊 Listen) on Cards & Paragraphs
+      function attachGeminiControls() {
+        captureOriginalTexts();
+        const cards = document.querySelectorAll('.study-card');
+
+        cards.forEach((card) => {
+          const body = card.querySelector('.card-body');
+          if (!body || body.querySelector('.gemini-card-bar-row')) return;
+
+          const headerTitleEl = card.querySelector('h3, h2');
+          const cardTitle = headerTitleEl ? headerTitleEl.textContent.trim() : 'Study Section';
+
+          const topBarRow = document.createElement('div');
+          topBarRow.className = 'gemini-card-bar-row no-print';
+
+          const badgeSpan = document.createElement('span');
+          badgeSpan.className = 'text-[11px] font-semibold flex items-center gap-1';
+          badgeSpan.style.color = 'var(--text-muted)';
+          badgeSpan.innerHTML = `<span class="gemini-sparkle">✦</span> Gemini Reader &amp; Explainer`;
+
+          const pillBar = document.createElement('div');
+          pillBar.className = 'gemini-hover-pill-bar';
+
+          const explainBtn = document.createElement('button');
+          explainBtn.type = 'button';
+          explainBtn.className = 'gemini-pill-btn';
+          explainBtn.innerHTML = `<span class="gemini-sparkle">✦</span> Explain`;
+
+          const listenBtn = document.createElement('button');
+          listenBtn.type = 'button';
+          listenBtn.className = 'gemini-pill-btn';
+          listenBtn.textContent = '🔊 Listen';
+
+          pillBar.appendChild(explainBtn);
+          pillBar.appendChild(listenBtn);
+          topBarRow.appendChild(badgeSpan);
+          topBarRow.appendChild(pillBar);
+
+          const cardSlideSlot = document.createElement('div');
+          cardSlideSlot.className = 'gemini-card-slide-slot';
+
+          explainBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const firstPara = body.querySelector('p');
+            const sampleText = firstPara ? (firstPara.getAttribute('data-orig-text') || firstPara.innerText || '') : '';
+            openExplainSlideCard(cardSlideSlot, cardTitle, sampleText, explainBtn);
+          });
+
+          listenBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const targets = Array.from(body.querySelectorAll('p, li, .highlight-box'));
+            const readableEls = targets.filter((el) => !el.closest('.gemini-explain-slide') && (el.innerText || '').trim().length > 0);
+            startReadingElements(readableEls.length ? readableEls : [body], listenBtn, getCurrentSpeechLocale(), cardTitle);
+          });
+
+          body.insertBefore(topBarRow, body.firstChild);
+          topBarRow.insertAdjacentElement('afterend', cardSlideSlot);
+
+          // Sleek minimal hover pill bar (✦ Explain | 🔊 Listen) on individual paragraphs
+          body.querySelectorAll('.academic-prose p').forEach((para, idx) => {
+            if (para.parentElement && para.parentElement.classList.contains('gemini-para-wrap')) return;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'gemini-para-wrap';
+            para.parentNode.insertBefore(wrap, para);
+            wrap.appendChild(para);
+
+            const dock = document.createElement('div');
+            dock.className = 'gemini-para-hover-dock no-print';
+
+            const pPill = document.createElement('div');
+            pPill.className = 'gemini-hover-pill-bar';
+
+            const pExplain = document.createElement('button');
+            pExplain.type = 'button';
+            pExplain.className = 'gemini-pill-btn';
+            pExplain.innerHTML = `<span class="gemini-sparkle">✦</span> Explain`;
+
+            const pListen = document.createElement('button');
+            pListen.type = 'button';
+            pListen.className = 'gemini-pill-btn';
+            pListen.textContent = '🔊 Listen';
+
+            pExplain.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const textVal = para.getAttribute('data-orig-text') || para.innerText || '';
+              openExplainSlideCard(wrap, `${cardTitle} (Para ${idx + 1})`, textVal, pExplain);
+            });
+
+            pListen.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              startReadingElements([para], pListen, getCurrentSpeechLocale(), `${cardTitle} (Para ${idx + 1})`);
+            });
+
+            pPill.appendChild(pExplain);
+            pPill.appendChild(pListen);
+            dock.appendChild(pPill);
+            wrap.appendChild(dock);
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachGeminiControls);
+      } else {
+        attachGeminiControls();
+      }
+      syncVoiceVisualState();
+      // Delegated Click-to-Read on readable text elements inside #main-content-wrapper
+      const mainContentContainer = document.getElementById('main-content-wrapper');
+      if (mainContentContainer) {
+        mainContentContainer.addEventListener('click', (event) => {
+          if (event.target.closest('button, a, select, input, textarea, summary, label, .mini-bar, .mcq-option, .mcq-opt, .flashcard, .gemini-hover-pill-bar, .gemini-explain-slide')) {
+            return;
+          }
+
+          const readableTarget = event.target.closest('p, li, h3, h4, td');
+          if (!readableTarget || !mainContentContainer.contains(readableTarget)) {
+            return;
+          }
+
+          const rawText = (readableTarget.getAttribute('data-orig-text') || readableTarget.innerText || readableTarget.textContent || '').trim();
+          if (!rawText) return;
+
+          const parentCard = readableTarget.closest('.study-card');
+          const cardHeading = parentCard ? parentCard.querySelector('h3, h2') : null;
+          const sectionTitle = cardHeading ? cardHeading.textContent.trim() : 'Module - I';
+          const elementTagLabel = readableTarget.tagName.toLowerCase();
+          const topicLabel = `${sectionTitle} (${elementTagLabel.toUpperCase()})`;
+
+          if (synth) {
+            try {
+              synth.cancel();
+            } catch (_) {}
+          }
+
+          startReadingElements([readableTarget], null, getCurrentSpeechLocale(), topicLabel);
+          readableTarget.classList.add('click-to-read-active');
+          if (mpTopicEl) mpTopicEl.textContent = `Speaking: ${topicLabel}`;
+          if (orbAvatarEl) orbAvatarEl.classList.add('is-pulsing');
+          if (mpEqEl) mpEqEl.classList.add('is-playing');
+        });
+      }
+    })();
   </script>
 </body>
 </html>
